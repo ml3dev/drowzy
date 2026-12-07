@@ -480,7 +480,7 @@
     "message": "Política de privadesa"
   },
   "privacyUpdated": {
-    "message": "Última actualització: abril de 2026"
+    "message": "Última actualització: desembre de 2026"
   },
   "privacyShortText": {
     "message": "Drowzy no recull cap dada. Sense analítiques, sense seguiment, sense servidors externs. Tot queda al vostre navegador."
@@ -510,7 +510,7 @@
     "message": "Opcions de menú del clic dret per suspendre i la llista blanca."
   },
   "privacyPermScripting": {
-    "message": "Injectar un petit script per detectar dades de formulari no desades abans de suspendre una pestanya. Només opcional."
+    "message": "Executar un petit script a les pàgines per comprovar si hi ha dades no desades abans de suspendre una pestanya, i per afegir el prefix al títol si ho activeu. Amb Protegeix les pestanyes amb formularis activat, l'script es carrega a cada pàgina que obriu per notar quan escriviu. Només respon sí o no: el que escriviu no es desa ni s'envia mai. Només opcional."
   },
   "privacyPermSidePanel": {
     "message": "Mostrar Drowzy al panell lateral de Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "I les coses petites"
+  },
+  "changelog180Title1": {
+    "message": "Tot el temporitzador, després de marxar"
+  },
+  "changelog180Desc1": {
+    "message": "Ara una pestanya té tot el temps de suspensió automàtica després que en canviïs. Abans, una pestanya que havies fet servir més estona que el temporitzador es podia adormir menys d'un minut després de deixar-la."
+  },
+  "changelog180Title2": {
+    "message": "Protegeix millor el que escrius"
+  },
+  "changelog180Desc2": {
+    "message": "Amb Protegeix les pestanyes amb formularis activat, ara també compta el text de les caixes de comentaris i dels editors, a les pàgines que obris a partir d'ara. La pestanya es manté desperta fins que envies o esborres el que has escrit. El que escrius no es desa mai."
+  },
+  "changelog180Desc3": {
+    "message": "Les dues meitats d'una vista dividida es mantenen despertes mentre són a la pantalla. Després de Desperta totes o Permet que dormi, les pestanyes ara sempre tenen tot el temporitzador. I Drowzy ja no adorm la pestanya que feies servir just abans d'instal·lar-lo."
+  },
+  "protectFormsHint": {
+    "message": "Manté la pestanya desperta mentre hi hagi alguna cosa que hàgiu escrit i no hàgiu enviat, tramès o esborrat. A les pestanyes que ja eren obertes quan ho vau activar, les caixes de comentaris i els editors queden coberts quan es torna a carregar la pestanya."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Aquesta pestanya té text sense desar. Feu clic de nou per adormir-la igualment. Podríeu perdre el que heu escrit."
   }
 }

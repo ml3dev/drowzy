@@ -480,7 +480,7 @@
     "message": "Pravilnik o zasebnosti"
   },
   "privacyUpdated": {
-    "message": "Zadnja posodobitev: april 2026"
+    "message": "Zadnja posodobitev: december 2026"
   },
   "privacyShortText": {
     "message": "Drowzy ne zbira nobenih podatkov. Brez analitike, brez sledenja, brez zunanjih strežnikov. Vse ostane v vašem brskalniku."
@@ -510,7 +510,7 @@
     "message": "Možnosti menija desnega klika za zaustavitev in beli seznam."
   },
   "privacyPermScripting": {
-    "message": "Vbrizganje majhnega skripta za odkrivanje neshranjenih podatkov obrazca pred zaustavitvijo zavihka. Samo izbirno."
+    "message": "Zagon majhnega skripta na straneh, ki pred zamrzovanjem zavihka preveri neshranjen vnos in doda predpono naslovu, če jo vklopite. Ko je vklopljeno Zaščiti zavihke z obrazci, se skript naloži na vsaki strani, ki jo odprete, da opazi, kdaj tipkate. Odgovori samo da ali ne: kar tipkate, se nikoli ne shrani ali pošlje. Samo izbirno."
   },
   "privacyPermSidePanel": {
     "message": "Prikaz Drowzy v stranski plošči Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "In malenkosti"
+  },
+  "changelog180Title1": {
+    "message": "Ves časovnik šele po odhodu"
+  },
+  "changelog180Desc1": {
+    "message": "Zavihek zdaj dobi ves čas do samodejnega zamrzovanja šele, ko preklopite z njega. Prej je lahko zavihek, ki ste ga uporabljali dlje od časovnika, zaspal v minuti po tem, ko ste ga zapustili."
+  },
+  "changelog180Title2": {
+    "message": "Kar tipkate, je bolje zaščiteno"
+  },
+  "changelog180Desc2": {
+    "message": "Ko je vklopljeno Zaščiti zavihke z obrazci, se zdaj šteje tudi besedilo v poljih za komentarje in urejevalnikih, na straneh, ki jih odprete od zdaj naprej. Zavihek ostane buden, dokler napisanega ne pošljete ali izbrišete. Kar tipkate, se nikoli ne shrani."
+  },
+  "changelog180Desc3": {
+    "message": "Obe polovici razdeljenega pogleda ostaneta budni, dokler sta na zaslonu. Po Zbudi vse ali Dovoli spanje zavihki zdaj vedno dobijo ves časovnik. In Drowzy ne uspava več zavihka, ki ste ga uporabljali tik pred namestitvijo."
+  },
+  "protectFormsHint": {
+    "message": "Ohranja zavihek buden, dokler je v njem nekaj, kar ste natipkali in niste poslali ali izbrisali. V zavihkih, ki so bili odprti že pred vklopom, so polja za komentarje in urejevalniki zaščiteni, ko se zavihek znova naloži."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Zavihek ima neshranjen vnos. Znova kliknite, da ga vseeno uspavate. Natipkano se lahko izgubi."
   }
 }

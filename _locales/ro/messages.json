@@ -480,7 +480,7 @@
     "message": "Politică de confidențialitate"
   },
   "privacyUpdated": {
-    "message": "Ultima actualizare: aprilie 2026"
+    "message": "Ultima actualizare: decembrie 2026"
   },
   "privacyShortText": {
     "message": "Drowzy nu colectează niciun fel de date. Fără analize, fără urmărire, fără servere externe. Totul rămâne în browserul tău."
@@ -510,7 +510,7 @@
     "message": "Opțiuni de meniu cu clic dreapta pentru suspendare și lista albă."
   },
   "privacyPermScripting": {
-    "message": "Injectarea unui mic script pentru a detecta datele de formular nesalvate înainte de a suspenda o filă. Doar opt-in."
+    "message": "Rularea unui mic script în pagini pentru a verifica dacă există date nesalvate înainte de suspendarea unei file și pentru a adăuga prefixul la titlu, dacă îl activezi. Cu Protejează filele cu formulare activat, scriptul se încarcă în fiecare pagină pe care o deschizi, ca să observe când tastezi. Răspunde doar cu da sau nu: ce tastezi nu este niciodată stocat sau trimis. Doar opt-in."
   },
   "privacyPermSidePanel": {
     "message": "Afișarea Drowzy în panoul lateral al Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Și lucrurile mărunte"
+  },
+  "changelog180Title1": {
+    "message": "Tot cronometrul, după ce plecați"
+  },
+  "changelog180Desc1": {
+    "message": "O filă primește acum tot timpul până la suspendarea automată după ce treceți la alta. Înainte, o filă pe care o foloseați mai mult decât cronometrul putea adormi într-un minut după ce o părăseați."
+  },
+  "changelog180Title2": {
+    "message": "Ce tastați este mai bine protejat"
+  },
+  "changelog180Desc2": {
+    "message": "Cu Protejează filele cu formulare activat, acum contează și textul din casetele de comentarii și din editoare, în paginile pe care le deschideți de acum înainte. Fila rămâne trează până când trimiteți sau ștergeți ce ați scris. Ce tastați nu este stocat niciodată."
+  },
+  "changelog180Desc3": {
+    "message": "Ambele jumătăți ale unei vizualizări împărțite rămân treze cât timp sunt pe ecran. După Trezește toate sau Permite adormirea, filele primesc acum mereu tot cronometrul. Iar Drowzy nu mai adoarme fila pe care o foloseați chiar înainte de a-l instala."
+  },
+  "protectFormsHint": {
+    "message": "Ține fila trează cât timp conține ceva ce ați tastat și nu ați trimis sau șters. În filele deja deschise când ați activat opțiunea, casetele de comentarii și editoarele sunt acoperite după reîncărcarea filei."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Fila are text nesalvat. Faceți clic din nou pentru a o adormi oricum. Ce ați scris se poate pierde."
   }
 }

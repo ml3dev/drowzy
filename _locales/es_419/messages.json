@@ -480,7 +480,7 @@
     "message": "Política de privacidad"
   },
   "privacyUpdated": {
-    "message": "Última actualización: abril de 2026"
+    "message": "Última actualización: diciembre de 2026"
   },
   "privacyShortText": {
     "message": "Drowzy no recopila ningún dato. Sin analíticas, sin rastreo, sin servidores externos. Todo queda en tu navegador."
@@ -510,7 +510,7 @@
     "message": "Opciones del menú contextual para suspender y la lista blanca."
   },
   "privacyPermScripting": {
-    "message": "Inyectar un pequeño script para detectar datos de formulario no guardados antes de suspender una pestaña. Solo opcional."
+    "message": "Ejecutar un pequeño script en las páginas para comprobar si hay datos sin guardar antes de suspender una pestaña, y para agregar el prefijo al título si lo activas. Con Proteger pestañas con formularios activado, el script se carga en cada página que abres para notar cuándo escribes. Solo responde sí o no: lo que escribes nunca se guarda ni se envía. Solo opcional."
   },
   "privacyPermSidePanel": {
     "message": "Mostrar Drowzy en el panel lateral de Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Y las cosas pequeñas"
+  },
+  "changelog180Title1": {
+    "message": "Todo el temporizador, después de salir"
+  },
+  "changelog180Desc1": {
+    "message": "Ahora una pestaña recibe todo el tiempo de suspensión automática después de que cambias a otra. Antes, una pestaña que habías usado durante más tiempo que el temporizador podía dormirse menos de un minuto después de dejarla."
+  },
+  "changelog180Title2": {
+    "message": "Mejor protección de lo que escribes"
+  },
+  "changelog180Desc2": {
+    "message": "Con Proteger pestañas con formularios activado, ahora también cuenta el texto en cuadros de comentarios y editores, en las páginas que abras a partir de ahora. La pestaña sigue despierta hasta que envíes, publiques o borres lo que escribiste. Lo que escribes nunca se guarda."
+  },
+  "changelog180Desc3": {
+    "message": "Las dos mitades de una vista dividida siguen despiertas mientras están en pantalla. Después de Despertar todas o Permitir que duerma, las pestañas ahora siempre reciben todo el temporizador. Y Drowzy ya no duerme la pestaña que usabas justo antes de instalarlo."
+  },
+  "protectFormsHint": {
+    "message": "Mantiene la pestaña despierta mientras tenga algo que escribiste y no has enviado, publicado ni borrado. En las pestañas que ya estaban abiertas al activarlo, los cuadros de comentarios y los editores quedan cubiertos cuando la pestaña se vuelve a cargar."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Esta pestaña tiene texto sin guardar. Haz clic de nuevo para suspenderla de todos modos. Podrías perder lo que escribiste."
   }
 }

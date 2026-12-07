@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Drowzy test observer",
+  "version": "1.0",
+  "description": "Test helper loaded next to Drowzy by tests/browser. Records tab events and switches tabs the way a click does.",
+  "permissions": ["tabs"],
+  "background": { "service_worker": "background.js" }
+}

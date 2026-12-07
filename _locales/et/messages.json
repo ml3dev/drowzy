@@ -480,7 +480,7 @@
     "message": "Privaatsuspoliitika"
   },
   "privacyUpdated": {
-    "message": "Viimati uuendatud: aprill 2026"
+    "message": "Viimati uuendatud: detsember 2026"
   },
   "privacyShortText": {
     "message": "Drowzy ei kogu mingeid andmeid. Pole analüütikat, pole jälgimist, pole välisservereid. Kõik jääb sinu brauserisse."
@@ -510,7 +510,7 @@
     "message": "Paremklõpsumenüü valikud peatamiseks ja valge nimekirja jaoks."
   },
   "privacyPermScripting": {
-    "message": "Väikese skripti süstimine, et tuvastada salvestamata vormiandmed enne vahekaardi peatamist. Ainult valikuline."
+    "message": "Väikese skripti käitamine lehtedel, et kontrollida enne vahelehe peatamist salvestamata sisestusi ja lisada pealkirjale eesliide, kui selle sisse lülitad. Kui Kaitse vormidega vahelehti on sees, laaditakse skript igale avatud lehele, et märgata, millal kirjutad. See vastab ainult jah või ei: seda, mida kirjutad, ei salvestata ega saadeta kunagi. Ainult valikuline."
   },
   "privacyPermSidePanel": {
     "message": "Drowzy kuvamine Chrome'i külgpaneelis."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Ja pisiasjad"
+  },
+  "changelog180Title1": {
+    "message": "Täis taimer alles pärast lahkumist"
+  },
+  "changelog180Desc1": {
+    "message": "Vaheleht saab nüüd kogu automaatse peatamise aja pärast seda, kui sealt ära lülitad. Varem võis vaheleht, mida kasutasid taimerist kauem, jääda magama minuti jooksul pärast sealt lahkumist."
+  },
+  "changelog180Title2": {
+    "message": "Kirjutatu on paremini kaitstud"
+  },
+  "changelog180Desc2": {
+    "message": "Kui Kaitse vormidega vahelehti on sees, loeb nüüd ka tekst kommentaarikastides ja redaktorites, lehtedel, mille avad nüüdsest. Vaheleht jääb ärkvele, kuni saadad, esitad või kustutad kirjutatu. Seda, mida kirjutad, ei salvestata kunagi."
+  },
+  "changelog180Desc3": {
+    "message": "Jagatud vaate mõlemad pooled jäävad ärkvele, kuni need on ekraanil. Pärast Ärata kõik või Luba uinuda saavad vahelehed nüüd alati täis taimeri. Ja Drowzy ei pane enam magama vahelehte, mida kasutasid vahetult enne paigaldamist."
+  },
+  "protectFormsHint": {
+    "message": "Hoiab vahelehe ärkvel, kuni selles on midagi, mille kirjutasite ja mida pole saadetud, esitatud ega kustutatud. Vahelehtedel, mis olid juba avatud, kui selle sisse lülitasite, on kommentaarikastid ja redaktorid kaitstud pärast vahelehe uuesti laadimist."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Sellel vahelehel on salvestamata sisestus. Klõpsake uuesti, et see siiski magama panna. Kirjutatu võib kaduma minna."
   }
 }

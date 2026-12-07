@@ -480,7 +480,7 @@
     "message": "Sera ya Faragha"
   },
   "privacyUpdated": {
-    "message": "Ilisasishwa mwisho: Aprili 2026"
+    "message": "Ilisasishwa mwisho: Desemba 2026"
   },
   "privacyShortText": {
     "message": "Drowzy haikusanyi data yoyote. Hakuna uchambuzi, hakuna ufuatiliaji, hakuna seva za nje. Kila kitu kinabaki kwenye kivinjari chako."
@@ -510,7 +510,7 @@
     "message": "Chaguo za menyu ya bonyeza-kulia kwa kusitisha na orodha nyeupe."
   },
   "privacyPermScripting": {
-    "message": "Kudunga hati ndogo ili kugundua data ya fomu ambayo haijahifadhiwa kabla ya kusitisha kichupo. Chaguo tu."
+    "message": "Kuendesha hati ndogo kwenye kurasa ili kuangalia kama kuna maandishi ambayo hayajahifadhiwa kabla ya kusimamisha tabo, na kuongeza kiambishi kwenye kichwa ukikiwasha. Linda tabo zenye fomu ikiwa imewashwa, hati inapakiwa kwenye kila ukurasa unaofungua ili itambue unapoandika. Hujibu ndiyo au hapana tu: unachoandika hakihifadhiwi wala hakitumwi kamwe. Kwa hiari tu."
   },
   "privacyPermSidePanel": {
     "message": "Kuonyesha Drowzy katika paneli ya kando ya Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Na mambo madogo"
+  },
+  "changelog180Title1": {
+    "message": "Muda wote wa kipima, baada ya kuondoka"
+  },
+  "changelog180Desc1": {
+    "message": "Tabo sasa inapata muda wote wa kusimamisha kiotomatiki baada ya wewe kuhamia tabo nyingine. Hapo awali, tabo uliyoitumia kwa muda mrefu kuliko kipima ingeweza kulala ndani ya dakika moja baada ya kuiacha."
+  },
+  "changelog180Title2": {
+    "message": "Unachoandika kinalindwa vizuri zaidi"
+  },
+  "changelog180Desc2": {
+    "message": "Linda tabo zenye fomu ikiwa imewashwa, maandishi katika visanduku vya maoni na vihariri sasa yanahesabiwa pia, kwenye kurasa utakazofungua kuanzia sasa. Tabo inabaki macho hadi utume, uwasilishe au ufute ulichoandika. Unachoandika hakihifadhiwi kamwe."
+  },
+  "changelog180Desc3": {
+    "message": "Nusu zote mbili za mwonekano uliogawanywa zinabaki macho zikiwa kwenye skrini. Baada ya Amsha zote au Ruhusu kulala, tabo sasa hupata muda wote wa kipima kila mara. Na Drowzy haiweki tena usingizini tabo uliyokuwa ukitumia kabla tu ya kuisakinisha."
+  },
+  "protectFormsHint": {
+    "message": "Huweka tabo macho mradi ina kitu ulichoandika na hujakituma, kukiwasilisha wala kukifuta. Katika tabo zilizokuwa wazi tayari ulipowasha hiki, visanduku vya maoni na vihariri hulindwa baada ya tabo kupakiwa upya."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Tabo hii ina maandishi ambayo hayajahifadhiwa. Bonyeza tena ili kuilaza hata hivyo. Ulichoandika kinaweza kupotea."
   }
 }

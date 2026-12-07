@@ -480,7 +480,7 @@
     "message": "Personvernerklæring"
   },
   "privacyUpdated": {
-    "message": "Sist oppdatert: april 2026"
+    "message": "Sist oppdatert: desember 2026"
   },
   "privacyShortText": {
     "message": "Drowzy samler ikke inn noen data. Ingen analyse, ingen sporing, ingen eksterne servere. Alt forblir i nettleseren din."
@@ -510,7 +510,7 @@
     "message": "Høyreklikkmeny-alternativer for suspendering og hvitliste."
   },
   "privacyPermScripting": {
-    "message": "Injisere et lite skript for å oppdage ikke-lagrede skjemadata før en fane suspenderes. Kun opt-in."
+    "message": "Kjøre et lite skript på sider for å se etter ulagrede inndata før en fane suspenderes, og for å legge til tittelprefikset hvis du slår det på. Når Beskytt faner med skjemaer er på, lastes skriptet på hver side du åpner, slik at det merker når du skriver. Det svarer bare ja eller nei: det du skriver, blir aldri lagret eller sendt. Kun opt-in."
   },
   "privacyPermSidePanel": {
     "message": "Vise Drowzy i Chromes sidepanel."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Og de små tingene"
+  },
+  "changelog180Title1": {
+    "message": "Hele tidtakeren etter at du går"
+  },
+  "changelog180Desc1": {
+    "message": "En fane får nå hele tiden til automatisk suspendering etter at du bytter bort fra den. Før kunne en fane du hadde brukt lenger enn tidtakeren, gå i dvale innen ett minutt etter at du forlot den."
+  },
+  "changelog180Title2": {
+    "message": "Det du skriver, er bedre beskyttet"
+  },
+  "changelog180Desc2": {
+    "message": "Med Beskytt faner med skjemaer slått på teller nå også tekst i kommentarfelt og redigeringsprogrammer, på sider du åpner fra nå av. Fanen holdes våken til du sender, leverer eller sletter det du har skrevet. Det du skriver, blir aldri lagret."
+  },
+  "changelog180Desc3": {
+    "message": "Begge halvdelene av en delt visning holdes våkne så lenge de er på skjermen. Etter Vekk alle eller Tillat dvale får faner nå alltid hele tidtakeren. Og Drowzy legger ikke lenger fanen du brukte rett før installasjonen, i dvale."
+  },
+  "protectFormsHint": {
+    "message": "Holder fanen våken så lenge den har noe du har skrevet og ikke har sendt, levert eller slettet. I faner som allerede var åpne da du slo dette på, er kommentarfelt og redigeringsprogrammer dekket etter at fanen er lastet inn på nytt."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Fanen har ulagret tekst. Klikk igjen for å sette den i dvale likevel. Det du har skrevet, kan gå tapt."
   }
 }

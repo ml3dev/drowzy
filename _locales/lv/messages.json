@@ -480,7 +480,7 @@
     "message": "Privātuma politika"
   },
   "privacyUpdated": {
-    "message": "Pēdējoreiz atjaunināts: 2026. gada aprīlis"
+    "message": "Pēdējoreiz atjaunināts: 2026. gada decembris"
   },
   "privacyShortText": {
     "message": "Drowzy neapkopo nekādus datus. Nav analītikas, nav izsekošanas, nav ārējo serveru. Viss paliek jūsu pārlūkprogrammā."
@@ -510,7 +510,7 @@
     "message": "Labā klikšķa izvēlnes opcijas apturēšanai un baltajam sarakstam."
   },
   "privacyPermScripting": {
-    "message": "Maza skripta ievadīšana, lai atklātu nesaglabātos veidlapas datus pirms cilnes apturēšanas. Tikai pēc izvēles."
+    "message": "Neliela skripta palaišana lapās, lai pirms cilnes apturēšanas pārbaudītu nesaglabātu ievadi un pievienotu virsraksta prefiksu, ja to ieslēdzat. Ja ieslēgts Aizsargāt cilnes ar veidlapām, skripts tiek ielādēts katrā atvērtajā lapā, lai pamanītu, kad rakstāt. Tas atbild tikai jā vai nē: tas, ko rakstāt, nekad netiek saglabāts vai nosūtīts. Tikai pēc izvēles."
   },
   "privacyPermSidePanel": {
     "message": "Drowzy attēlošana Chrome sānu panelī."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Un sīkumi"
+  },
+  "changelog180Title1": {
+    "message": "Pilns taimeris pēc aiziešanas"
+  },
+  "changelog180Desc1": {
+    "message": "Cilne tagad saņem visu automātiskās apturēšanas laiku pēc tam, kad pārslēdzaties uz citu. Agrāk cilne, ko izmantojāt ilgāk par taimeri, varēja aizmigt minūtes laikā pēc tam, kad to pametāt."
+  },
+  "changelog180Title2": {
+    "message": "Tas, ko rakstāt, ir labāk aizsargāts"
+  },
+  "changelog180Desc2": {
+    "message": "Ja ieslēgts Aizsargāt cilnes ar veidlapām, tagad tiek ņemts vērā arī teksts komentāru lodziņos un redaktoros lapās, ko atverat no šī brīža. Cilne paliek nomodā, līdz nosūtāt, iesniedzat vai izdzēšat uzrakstīto. Tas, ko rakstāt, nekad netiek saglabāts."
+  },
+  "changelog180Desc3": {
+    "message": "Abas sadalītā skata puses paliek nomodā, kamēr ir ekrānā. Pēc Pamodināt visas vai Atļaut aizmigt cilnes tagad vienmēr saņem pilnu taimeri. Un Drowzy vairs neiemidzina cilni, kuru izmantojāt tieši pirms tā instalēšanas."
+  },
+  "protectFormsHint": {
+    "message": "Tur cilni nomodā, kamēr tajā ir kaut kas, ko ierakstījāt un neesat nosūtījis, iesniedzis vai izdzēsis. Cilnēs, kas jau bija atvērtas, kad to ieslēdzāt, komentāru lodziņi un redaktori tiek aizsargāti pēc cilnes atkārtotas ielādes."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Cilnē ir nesaglabāts ievads. Noklikšķiniet vēlreiz, lai to tomēr iemidzinātu. Ierakstītais var tikt zaudēts."
   }
 }

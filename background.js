@@ -169,6 +169,44 @@ function isNeverLoaded(tab) {
   return IS_OPERA && tab.status === 'unloaded';
 }
 
+// Split view (Chrome 140 and later) shows two tabs side by side in one window.
+// Only one of them is the active tab, but both are on screen, so the other one
+// is in use as much as the active tab is and gets the same protection. Browsers
+// without split view report no splitViewId; -1 means the tab is not in a split.
+function splitIdOf(tab) {
+  let id = tab && tab.splitViewId;
+  return typeof id === 'number' && id >= 0 ? id : null;
+}
+
+// The split views that hold an active tab, from a list of tabs.
+function activeSplitIds(tabs) {
+  let ids = new Set();
+  for (let tab of tabs) {
+    if (tab.active && splitIdOf(tab) !== null) ids.add(splitIdOf(tab));
+  }
+  return ids;
+}
+
+// True for the inactive half of a split view whose other half is active.
+function isSplitPartnerOnScreen(tab, splitIds) {
+  return !tab.active && splitIdOf(tab) !== null && splitIds.has(splitIdOf(tab));
+}
+
+// Two tabs side by side in the same split view.
+function inSameSplit(a, b) {
+  return splitIdOf(a) !== null && splitIdOf(a) === splitIdOf(b);
+}
+
+// The same question for one tab, asked fresh. Costs a query only for tabs that
+// are in a split view at all.
+async function splitPartnerOnScreen(tab) {
+  if (tab.active || splitIdOf(tab) === null) return false;
+  try {
+    let [active] = await chrome.tabs.query({ windowId: tab.windowId, active: true });
+    return !!active && active.id !== tab.id && splitIdOf(active) === splitIdOf(tab);
+  } catch { return false; }
+}
+
 let badgeTimer = null;
 
 function t(key, subs) {
@@ -186,6 +224,7 @@ chrome.tabs.onReplaced.addListener(onTabReplaced);
 chrome.contextMenus.onClicked.addListener(onContextMenuClicked);
 chrome.commands.onCommand.addListener(onCommand);
 chrome.runtime.onMessage.addListener(onMessage);
+chrome.storage.onChanged.addListener(onStorageChanged);
 
 // Refresh the badge when the user switches between Chrome windows, so the
 // window-scoped count reflects the focused window. WINDOW_ID_NONE means focus
@@ -206,14 +245,64 @@ chrome.permissions.onRemoved.addListener(async (permissions) => {
     if (settings.protectForms) { settings.protectForms = false; changed = true; }
     if (settings.markSuspendedTabs) { settings.markSuspendedTabs = false; changed = true; }
     if (changed) await chrome.storage.sync.set({ settings });
+    await syncFormWatch();
   }
 });
+
+// While Protect tabs with forms is on, formcheck.js is registered to load in
+// every http and https page as it opens, so it can notice the moment someone
+// edits a field. Before 1.8.0 it only arrived when a tab was about to sleep,
+// and text typed into a rich-text editor before then went unnoticed: the check
+// compared the editor with a copy taken that same moment. The script only ever
+// answers yes or no (see formcheck.js). It is registered and removed here, and
+// nowhere else, whenever the setting or the page access behind it changes.
+const FORM_WATCH_ID = 'drowzy-formwatch';
+
+// One at a time, each reading the settings as they are when it runs, so two
+// changes in quick succession cannot both register the script.
+let _formWatchQueue = Promise.resolve();
+
+function syncFormWatch() {
+  let job = _formWatchQueue.then(applyFormWatch);
+  _formWatchQueue = job.catch(() => {});
+  return job;
+}
+
+async function applyFormWatch() {
+  try {
+    if (!chrome.scripting || !chrome.scripting.registerContentScripts) return;
+    let settings = await getSettings();
+    let want = !!settings.protectForms && await hasHostPermission();
+    let existing = await chrome.scripting.getRegisteredContentScripts({ ids: [FORM_WATCH_ID] });
+    if (want && !existing.length) {
+      await chrome.scripting.registerContentScripts([{
+        id: FORM_WATCH_ID,
+        matches: ['http://*/*', 'https://*/*'],
+        js: ['formcheck.js'],
+        runAt: 'document_start',
+        allFrames: false,
+        persistAcrossSessions: true
+      }]);
+    } else if (!want && existing.length) {
+      await chrome.scripting.unregisterContentScripts({ ids: [FORM_WATCH_ID] });
+    }
+  } catch {}
+}
+
+// Settings sync between devices, so Protect tabs with forms can be switched on
+// or off from another computer. Only that one setting is acted on here.
+function onStorageChanged(changes, area) {
+  if (area !== 'sync' || !changes.settings) return;
+  let before = changes.settings.oldValue || {};
+  let after = changes.settings.newValue || {};
+  if (!!before.protectForms !== !!after.protectForms) syncFormWatch();
+}
 
 async function onInstalled(details) {
   await initSettings();
   await createAlarm();
   createContextMenus();
-  await initTimestamps();
+  await ensureTimestamps();
   await updateBadgeNow();
   try { await chrome.runtime.setUninstallURL(UNINSTALL_URL); } catch {}
 
@@ -228,6 +317,8 @@ async function onInstalled(details) {
       if (changed) await chrome.storage.sync.set({ settings });
     }
   } catch {}
+  // register or remove the form watch to match, also after an update
+  await syncFormWatch();
 
   if (details.reason === 'install') {
     await initStats();
@@ -279,10 +370,11 @@ async function onStartup() {
   // until the next reload. createContextMenus() removes-all-then-recreates and
   // re-reads chrome.i18n, so this picks up a language change on next launch.
   createContextMenus();
-  await initTimestamps();
+  await ensureTimestamps();
   await updateBadgeNow();
   // Re-affirm in case it was cleared or we updated the URL since install
   try { await chrome.runtime.setUninstallURL(UNINSTALL_URL); } catch {}
+  await syncFormWatch();
 
   let settings = await getSettings();
   if (settings.suspendOnStartup) {
@@ -341,8 +433,21 @@ async function firstRunQuickSuspend() {
     await loadKeptAwake();
     let tabs = await chrome.tabs.query({});
     let staleBefore = Date.now() - 10 * 60 * 1000;
+    let splits = activeSplitIds(tabs);
+    // tab.lastAccessed is when a tab was last brought to the front, not when
+    // it was left, so the tab someone was working in right before opening the
+    // store page can look long idle here. Each window's most recently used
+    // inactive tab is that tab, and it is left for the normal timer.
+    let lastUsed = new Map();
+    for (let tab of tabs) {
+      if (tab.active || !tab.lastAccessed) continue;
+      let prev = lastUsed.get(tab.windowId);
+      if (!prev || tab.lastAccessed > prev.lastAccessed) lastUsed.set(tab.windowId, tab);
+    }
     for (let tab of tabs) {
       if (tab.active || tab.discarded) continue;
+      if (isSplitPartnerOnScreen(tab, splits)) continue;
+      if (lastUsed.get(tab.windowId) === tab) continue;
       if (_keptAwake.has(tab.id)) continue;
       if (!tab.lastAccessed) continue;
       if (tab.lastAccessed > staleBefore) continue;
@@ -455,6 +560,7 @@ async function restoredCatchupSweep(settings) {
     let now = Date.now();
     let byId = new Map();
     for (let tab of tabs) byId.set(tab.id, tab);
+    let splits = activeSplitIds(tabs);
     let dirty = false;
     for (let id of [...pending]) {
       let tab = byId.get(id);
@@ -470,7 +576,8 @@ async function restoredCatchupSweep(settings) {
         }
         continue;
       }
-      if (tab.discarded || tab.active || activated.has(id)) {
+      // on screen, as the active tab or beside it in a split view, counts as viewed
+      if (tab.discarded || tab.active || activated.has(id) || isSplitPartnerOnScreen(tab, splits)) {
         pending.delete(id); dirty = true; continue;
       }
       if (tab.status === 'loading') continue;
@@ -487,7 +594,7 @@ async function restoredCatchupSweep(settings) {
       // threshold 0 = shouldSuspend's eligibility checks only (active,
       // discarded, internal, pinned, audio, whitelist) with no idle
       // requirement - the idle rule for this sweep is the activated-set guard
-      if (shouldSuspend(tab, settings, _timestamps, now, 0)) {
+      if (shouldSuspend(tab, settings, _timestamps, now, 0, splits)) {
         let suspended = await suspendTab(tab.id, settings, { skipLoading: true });
         if (suspended && IS_OPERA) await new Promise(r => setTimeout(r, OPERA_DISCARD_GAP_MS));
         if (!suspended) {
@@ -668,7 +775,7 @@ async function flushFavicons() {
 // suspend attempt already returned false, so it costs nothing on the happy
 // path and cannot influence whether a tab is discarded. Returns an i18n key
 // or null when we genuinely do not know (Chrome refused for its own reasons).
-async function explainSuspendFailure(tabId, cachedSettings) {
+async function explainSuspendFailure(tabId, cachedSettings, opts) {
   try {
     let tab = await chrome.tabs.get(tabId);
     // Already asleep: auto-suspend beat the click, or the tab was discarded
@@ -676,6 +783,8 @@ async function explainSuspendFailure(tabId, cachedSettings) {
     // caller must report success rather than an error toast.
     if (tab.discarded) return 'ALREADY_ASLEEP';
     if (isInternalUrl(tab.url)) return 'systemPageCantSuspend';
+    // the other half of a split view, on screen next to the active tab
+    if (await splitPartnerOnScreen(tab)) return 'activeWontSuspend';
     if (await isKeptAwake(tabId)) return 'keptAwakeWontSuspend';
     let settings = cachedSettings || await getSettings();
     if (settings.protectPinned && tab.pinned) return 'pinnedWontSuspend';
@@ -685,7 +794,7 @@ async function explainSuspendFailure(tabId, cachedSettings) {
     // checks for it before switching, so a tab refused for it is still the
     // active one. A check that got no answer in time is reported as still
     // loading, which is what a page too busy to answer looks like.
-    if (settings.protectForms) {
+    if (settings.protectForms && !(opts && opts.ignoreUnsavedInput)) {
       let verdict = await formCheckBlocks(tabId);
       if (verdict === 'dirty') return 'suspendFailedForm';
       if (verdict === 'unverified') return 'suspendFailedLoading';
@@ -696,7 +805,7 @@ async function explainSuspendFailure(tabId, cachedSettings) {
       // (a check that timed out, a discard Chrome declined), and the honest
       // advice is the same as for a loading tab: try again in a moment.
       let others = await chrome.tabs.query({ windowId: tab.windowId });
-      let hasTarget = others.some(o => o.id !== tab.id && !o.discarded && !isInternalUrl(o.url));
+      let hasTarget = others.some(o => o.id !== tab.id && !o.discarded && !isInternalUrl(o.url) && !inSameSplit(o, tab));
       return hasTarget ? 'suspendFailedLoading' : 'cantSuspendNoOtherTab';
     }
     if (tab.status === 'loading') return 'suspendFailedLoading';
@@ -704,26 +813,88 @@ async function explainSuspendFailure(tabId, cachedSettings) {
   } catch { return null; }
 }
 
+// Each tab's idle clock: when it was last in use. For a tab the user switched
+// away from, that is the moment they left it (onTabActivated), not the moment
+// it was last brought to the front. Chrome's own tab.lastAccessed is the
+// latter, which is why it is only a fallback here (seedTimestamp).
 let _timestamps = {};
 let _tsDirty = false;
 let _tsFlushTimer = null;
 
-// One reload at a time. getTabList kicks this off without waiting on it; the
-// per-minute check awaits it, and both must share a single run rather than
-// each seeding and flushing over the other.
+// The stored clocks, read once per worker life. Every writer awaits this
+// before it writes. Before 1.8.0 a tab event that woke the worker (a tab
+// switch, a page finishing loading) wrote into an empty map and flushed it
+// over the stored one, so every clock reset by anything other than viewing
+// the tab (Wake All, Allow sleep, Not now, a page load in the background) was
+// lost, and those tabs could go back to sleep within a minute. Filled in place,
+// never replaced: a write that lands before the read resolves is newer.
+let _tsLoadPromise = null;
+
+function loadTimestamps() {
+  if (!_tsLoadPromise) {
+    _tsLoadPromise = chrome.storage.session.get('tabTimestamps')
+      .then(function(data) {
+        let stored = data.tabTimestamps || {};
+        for (let id in stored) if (!(id in _timestamps)) _timestamps[id] = stored[id];
+        return _timestamps;
+      })
+      .catch(function() { return _timestamps; });
+  }
+  return _tsLoadPromise;
+}
+
+// Seeding and pruning, once per worker life. getTabList kicks this off without
+// waiting on it; the per-minute check awaits it.
 let _initTimestampsPromise = null;
 
 function ensureTimestamps() {
-  if (!_initTimestampsPromise) {
-    _initTimestampsPromise = initTimestamps().finally(() => { _initTimestampsPromise = null; });
-  }
+  if (!_initTimestampsPromise) _initTimestampsPromise = initTimestamps();
   return _initTimestampsPromise;
+}
+
+// The tab each window is showing, as last seen here. chrome.tabs.onActivated
+// names the tab that became active but never the one that was left, and the
+// left tab's clock has to start at that moment. Session storage, so a worker
+// restart between two switches keeps it; written only when it changes.
+let _activeByWindowPromise = null;
+
+function loadActiveByWindow() {
+  if (!_activeByWindowPromise) {
+    _activeByWindowPromise = chrome.storage.session.get('activeTabByWindow')
+      .then(function(data) { return data.activeTabByWindow || {}; })
+      .catch(function() { return {}; });
+  }
+  return _activeByWindowPromise;
+}
+
+async function persistActiveByWindow() {
+  try {
+    let map = await loadActiveByWindow();
+    await chrome.storage.session.set({ activeTabByWindow: map });
+  } catch {}
+}
+
+// Brings the per-window record in line with a full tab query: each window's
+// active tab, and no entries for windows that are gone. Writes nothing when it
+// already matches, which is every time except right after a browser start, an
+// install or an update.
+async function noteActiveTabs(tabs) {
+  let map = await loadActiveByWindow();
+  let changed = false;
+  let windows = new Set();
+  for (let tab of tabs) {
+    windows.add(String(tab.windowId));
+    if (tab.active && map[tab.windowId] !== tab.id) { map[tab.windowId] = tab.id; changed = true; }
+  }
+  for (let w in map) {
+    if (!windows.has(w)) { delete map[w]; changed = true; }
+  }
+  if (changed) await persistActiveByWindow();
 }
 
 async function initTimestamps() {
   try {
-    let data = await chrome.storage.session.get('tabTimestamps');
-    _timestamps = data.tabTimestamps || {};
+    await loadTimestamps();
     let tabs = await chrome.tabs.query({});
     let now = Date.now();
     let liveIds = new Set(tabs.map(tab => tab.id));
@@ -732,6 +903,7 @@ async function initTimestamps() {
     for (let tab of tabs) {
       seedTimestamp(tab, now);
     }
+    await noteActiveTabs(tabs);
 
     // Prune stale tab IDs that no longer exist
     for (let id in _timestamps) {
@@ -950,6 +1122,9 @@ async function onAlarm(alarm) {
 }
 
 async function onTabActivated(activeInfo) {
+  let now = Date.now();
+  await loadTimestamps();
+  await stampLeftTab(activeInfo, now);
   await touchTab(activeInfo.tabId);
   await markActivated(activeInfo.tabId);
   _autoRefusals.delete(activeInfo.tabId);
@@ -958,6 +1133,58 @@ async function onTabActivated(activeInfo) {
   // Flush immediately on activation since worker is alive during this event
   await flushTimestamps();
   debouncedBadgeUpdate();
+}
+
+// The tab the user just switched away from starts its idle time now. Before
+// 1.8.0 its clock read from when it was last brought to the front, so a tab in
+// use for longer than the timer was already overdue the moment the user left
+// it and slept on the next check, within a minute (GitHub #5). The other half
+// of a split view goes out of sight at the same moment and gets the same stamp,
+// unless the switch was between the two halves, which keeps both on screen.
+const HAS_SPLIT_VIEW = !!(chrome.tabs && typeof chrome.tabs.SPLIT_VIEW_ID_NONE === 'number');
+
+async function stampLeftTab(activeInfo, now) {
+  try {
+    let map = await loadActiveByWindow();
+    let left = map[activeInfo.windowId];
+    let inWindow = null;
+    if (typeof left !== 'number') {
+      // No record for this window yet, as when the extension was just turned
+      // back on. The tab shown before this one is the one the browser brought
+      // to the front most recently.
+      inWindow = await chrome.tabs.query({ windowId: activeInfo.windowId });
+      let best = null;
+      for (let tab of inWindow) {
+        if (tab.id === activeInfo.tabId || !tab.lastAccessed) continue;
+        if (!best || tab.lastAccessed > best.lastAccessed) best = tab;
+      }
+      if (best) left = best.id;
+    }
+    if (typeof left === 'number' && left !== activeInfo.tabId) {
+      let leftIds = [left];
+      let all = inWindow;
+      if (HAS_SPLIT_VIEW) {
+        all = all || await chrome.tabs.query({ windowId: activeInfo.windowId });
+        let leftTab = all.find(tab => tab.id === left);
+        let newTab = all.find(tab => tab.id === activeInfo.tabId);
+        let split = splitIdOf(leftTab);
+        if (split !== null && splitIdOf(newTab) !== split) {
+          for (let tab of all) if (tab.id !== left && splitIdOf(tab) === split) leftIds.push(tab.id);
+        }
+      }
+      // only tabs that still exist: a tab closed a moment ago stays gone. With
+      // the window's tabs at hand that is checked against them, otherwise
+      // against what is tracked, which a closed tab no longer is.
+      let alive = all ? new Set(all.map(tab => tab.id)) : null;
+      for (let id of leftIds) {
+        if (alive ? alive.has(id) : id in _timestamps) { _timestamps[id] = now; _tsDirty = true; }
+      }
+    }
+    if (map[activeInfo.windowId] !== activeInfo.tabId) {
+      map[activeInfo.windowId] = activeInfo.tabId;
+      await persistActiveByWindow();
+    }
+  } catch {}
 }
 
 async function onTabUpdated(tabId, changeInfo, tab) {
@@ -1012,6 +1239,7 @@ async function onTabRemoved(tabId) {
   _autoRefusals.delete(tabId);
   // Only mark dirty if we actually removed a tracked timestamp - avoids
   // flushing session storage when the tab wasn't being tracked.
+  await loadTimestamps();
   if (tabId in _timestamps) {
     delete _timestamps[tabId];
     _tsDirty = true;
@@ -1022,6 +1250,7 @@ async function onTabRemoved(tabId) {
 }
 
 async function onTabReplaced(addedTabId, removedTabId) {
+  await loadTimestamps();
   _timestamps[addedTabId] = _timestamps[removedTabId] || Date.now();
   delete _timestamps[removedTabId];
   _tsDirty = true;
@@ -1060,10 +1289,19 @@ async function onTabReplaced(addedTabId, removedTabId) {
       await setBrowserAutoDiscard(addedTabId, false);
     }
     if (_autoRefusals.has(removedTabId)) _autoRefusals.delete(removedTabId);
+    // the window record follows the id too, or the next switch would stamp a
+    // tab that no longer exists and leave this one on its old clock
+    let shown = await loadActiveByWindow();
+    let moved = false;
+    for (let w in shown) {
+      if (shown[w] === removedTabId) { shown[w] = addedTabId; moved = true; }
+    }
+    if (moved) await persistActiveByWindow();
   } catch {}
 }
 
 async function touchTab(tabId) {
+  await loadTimestamps();
   _timestamps[tabId] = Date.now();
   _tsDirty = true;
   scheduleFlush();
@@ -1074,10 +1312,8 @@ async function checkAndSuspendTabs() {
   if (_suspending) return;
   _suspending = true;
   try {
-    // Lazy-reload timestamps if service worker restarted mid-session
-    if (Object.keys(_timestamps).length === 0) {
-      await ensureTimestamps();
-    }
+    // Stored clocks, seeded and pruned once per worker life
+    await ensureTimestamps();
 
     // Opera: nothing automatic during the startup quiet period. Timestamps
     // above are already loaded, so the first tick after it starts clean.
@@ -1111,10 +1347,13 @@ async function checkAndSuspendTabs() {
     let threshold = minutes * 60 * 1000;
 
     let toSuspend = [];
+    let splits = activeSplitIds(tabs);
+    // keeps the per-window record right; writes only if something was off
+    await noteActiveTabs(tabs);
     for (let tab of tabs) {
       seedTimestamp(tab, now);
       if (isNeverLoaded(tab)) continue;
-      if (shouldSuspend(tab, settings, _timestamps, now, threshold)) {
+      if (shouldSuspend(tab, settings, _timestamps, now, threshold, splits)) {
         toSuspend.push(tab.id);
       }
     }
@@ -1134,8 +1373,9 @@ async function checkAndSuspendTabs() {
   } finally { _suspending = false; }
 }
 
-function shouldSuspend(tab, settings, timestamps, now, threshold) {
+function shouldSuspend(tab, settings, timestamps, now, threshold, splits) {
   if (tab.active || tab.discarded) return false;
+  if (splits && isSplitPartnerOnScreen(tab, splits)) return false;
   // Reads the sync mirror. suspendTab re-checks authoritatively, so this is
   // not the gate that keeps the tab alive - it is here so a held tab never
   // gets a "Suspending tab soon..." banner for a suspend that cannot happen.
@@ -1246,6 +1486,8 @@ async function suspendTab(tabId, cachedSettings, opts) {
     let tab = await chrome.tabs.get(tabId);
     if (tab.active || tab.discarded) return false;
     if (isInternalUrl(tab.url)) return false;
+    // on screen beside the active tab in a split view, so just as much in use
+    if (await splitPartnerOnScreen(tab)) return false;
 
     let settings = cachedSettings || await getSettings();
     if (settings.protectPinned && tab.pinned) return false;
@@ -1259,7 +1501,12 @@ async function suspendTab(tabId, cachedSettings, opts) {
     // suspend that will not happen.
     if (await isKeptAwake(tabId)) return false;
 
-    if (settings.protectForms) {
+    // ignoreUnsavedInput is the user's second press of a tab's sleep button
+    // after being told it has unsaved input (popup.js). Nothing automatic ever
+    // sets it: form protection lets go of a tab only on evidence the input is
+    // safe, never because time has passed (formcheck.js).
+    let checkForms = settings.protectForms && !(opts && opts.ignoreUnsavedInput);
+    if (checkForms) {
       // Refuses both unsaved input and a page that could not be checked in
       // time: discarding on a guess is exactly what form protection exists to
       // prevent. The per-minute check retries it; a manual run reports it.
@@ -1303,6 +1550,7 @@ async function discardIfStillDue(tabId, settings, opts) {
     try {
       let fresh = await chrome.tabs.get(tabId);
       if (fresh.active || fresh.discarded) return false;
+      if (await splitPartnerOnScreen(fresh)) return false;
       // Audio is rechecked against the setting, not unconditionally. The fresh
       // read still matters (a tab can start playing during the awaits above),
       // but refusing here regardless of protectAudio made the setting a no-op:
@@ -1425,7 +1673,7 @@ async function onCommand(command) {
   } catch {}
 }
 
-async function handleSuspendCurrent(activeTab) {
+async function handleSuspendCurrent(activeTab, opts) {
   if (activeTab.discarded || isInternalUrl(activeTab.url)) return;
   // bail before the neighbour switch below. suspendTab would refuse a held tab
   // anyway, but only after we had already yanked the user to another tab.
@@ -1438,14 +1686,16 @@ async function handleSuspendCurrent(activeTab) {
   // Unsaved input is checked BEFORE switching tabs. suspendTab would refuse
   // it anyway, but only after the user had been moved to a neighbour for
   // nothing, with the popup gone and no toast to say why.
-  if (settings.protectForms && await formCheckBlocks(activeTab.id)) return;
+  if (settings.protectForms && !(opts && opts.ignoreUnsavedInput) && await formCheckBlocks(activeTab.id)) return;
 
   let allTabs = await chrome.tabs.query({ windowId: activeTab.windowId });
   // chrome.tabs.query returns tabs ordered by index. Prefer the next tab by
   // position; if none, fall back to the closest previous tab (largest index
   // below activeTab). Old code fell back to candidates[length-1], which could
   // pick a tab far from the current position.
-  let candidates = allTabs.filter(tab => tab.id !== activeTab.id && !tab.discarded && !isInternalUrl(tab.url));
+  // never the other half of its own split view: switching there would leave
+  // this tab on screen, and it could not be put to sleep after all
+  let candidates = allTabs.filter(tab => tab.id !== activeTab.id && !tab.discarded && !isInternalUrl(tab.url) && !inSameSplit(tab, activeTab));
   if (!candidates.length) return;
   let next = candidates.find(tab => tab.index > activeTab.index);
   let prev = null;
@@ -1457,7 +1707,7 @@ async function handleSuspendCurrent(activeTab) {
 
   try {
     await chrome.tabs.update(other.id, { active: true });
-    await suspendTab(activeTab.id);
+    await suspendTab(activeTab.id, null, opts);
   } catch {}
 }
 
@@ -1530,8 +1780,10 @@ async function suspendAllOthers(windowId) {
   // Same chain as getStatus's eligible count, so the total a caller reports
   // is the set the strip already showed as available.
   let targets = [];
+  let splits = activeSplitIds(tabs);
   for (let tab of tabs) {
     if (tab.active || tab.discarded || isInternalUrl(tab.url)) continue;
+    if (isSplitPartnerOnScreen(tab, splits)) continue;
     if (_keptAwake.has(tab.id)) continue;
     if (settings.protectPinned && tab.pinned) continue;
     if (settings.protectAudio && tab.audible) continue;
@@ -1880,17 +2132,20 @@ async function importSessions(list) {
 }
 
 async function getTabList(windowId) {
-  // A cold worker has no timestamps yet. Start the reload but do not wait
-  // for it: the list falls back to Chrome's own tab.lastAccessed below, which
-  // is the same value initTimestamps seeds from, so the first draw is right
-  // either way and the popup is not held behind another query and two writes.
-  if (Object.keys(_timestamps).length === 0) ensureTimestamps();
+  // A cold worker has not seeded or pruned yet. Start that but do not wait for
+  // it, so the popup is not held behind another query and its writes. The
+  // stored clocks are a single read and are waited for: a tab left a minute
+  // ago has a clock newer than Chrome's tab.lastAccessed, and the countdown
+  // should show it.
+  ensureTimestamps();
+  await loadTimestamps();
   let settings = await getSettings();
   let held = await loadKeptAwake();
   let icons = await loadFavicons();
   let tabs = await chrome.tabs.query(windowId ? { windowId } : {});
   let now = Date.now();
   let threshold = settings.suspendAfterMinutes * 60 * 1000;
+  let splits = activeSplitIds(tabs);
 
   return tabs.map(tab => {
     let status = 'idle';
@@ -1909,6 +2164,11 @@ async function getTabList(windowId) {
       protectReason = 'Active tab';
     } else if (tab.discarded) {
       status = 'suspended';
+    } else if (isSplitPartnerOnScreen(tab, splits)) {
+      // on screen beside the active tab in a split view. Not status 'active':
+      // the popup finds the current tab by that status, and there is one
+      status = 'protected';
+      protectReason = 'Active tab';
     } else if (keptAwake) {
       status = 'protected';
       protectReason = 'Kept awake';
@@ -2003,9 +2263,10 @@ async function handleMessage(msg) {
       // Keep this in step with getTabList's protection chain. A held tab shows
       // as protected in the list, so counting it as eligible here would make
       // the strip contradict the list directly above it.
+      let splits = activeSplitIds(allTabs);
       let protectedCount = allTabs.filter(tab =>
         !tab.discarded && (
-          tab.active || isInternalUrl(tab.url) || held.has(tab.id) ||
+          tab.active || isSplitPartnerOnScreen(tab, splits) || isInternalUrl(tab.url) || held.has(tab.id) ||
           (settings.protectPinned && tab.pinned) ||
           (settings.protectAudio && tab.audible) ||
           isWhitelisted(tab.url, settings.whitelist)
@@ -2038,13 +2299,17 @@ async function handleMessage(msg) {
       // (whitelist is managed exclusively via addWhitelist/removeWhitelist)
       merged.whitelist = currentWhitelist;
       await chrome.storage.sync.set({ settings: merged });
+      // storage.onChanged does this too; waiting here means the form watch
+      // matches the switch by the time the popup redraws
+      await syncFormWatch();
       return { success: true };
     }
 
     case 'suspendTab': {
-      let ok = await suspendTab(msg.tabId);
+      let opts = { ignoreUnsavedInput: msg.ignoreUnsavedInput === true };
+      let ok = await suspendTab(msg.tabId, null, opts);
       if (ok) return { success: true };
-      let why = await explainSuspendFailure(msg.tabId);
+      let why = await explainSuspendFailure(msg.tabId, null, opts);
       // treat "it was already asleep" as the success the user perceives
       if (why === 'ALREADY_ASLEEP') return { success: true };
       return { success: false, reasonKey: why };
@@ -2077,13 +2342,15 @@ async function handleMessage(msg) {
       // (Chrome can't discard the active tab) and then discards this one.
       let [at] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (!at) return { success: false };
-      await handleSuspendCurrent(at);
+      // only for the tab the popup asked about, in case the user switched since
+      let opts = { ignoreUnsavedInput: msg.ignoreUnsavedInput === true && msg.tabId === at.id };
+      await handleSuspendCurrent(at, opts);
       // Confirm by re-reading discard state rather than trusting the call - 
       // handleSuspendCurrent no-ops if the tab is protected or has no neighbour.
       let after = await chrome.tabs.get(at.id).catch(() => null);
       let ok = !!(after && after.discarded);
       if (ok) return { success: true, mbFreed: MB_PER_TAB };
-      let why = await explainSuspendFailure(at.id);
+      let why = await explainSuspendFailure(at.id, null, opts);
       if (why === 'ALREADY_ASLEEP') return { success: true, mbFreed: MB_PER_TAB };
       return { success: false, mbFreed: 0, reasonKey: why };
     }

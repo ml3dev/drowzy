@@ -480,7 +480,7 @@
     "message": "Pravila privatnosti"
   },
   "privacyUpdated": {
-    "message": "Zadnje ažuriranje: travanj 2026."
+    "message": "Zadnje ažuriranje: prosinac 2026."
   },
   "privacyShortText": {
     "message": "Drowzy ne prikuplja nikakve podatke. Bez analitike, bez praćenja, bez vanjskih poslužitelja. Sve ostaje u vašem pregledniku."
@@ -510,7 +510,7 @@
     "message": "Opcije izbornika desnog klika za obustavu i bijelu listu."
   },
   "privacyPermScripting": {
-    "message": "Ubrizgavanje male skripte za otkrivanje nespremljenih podataka obrasca prije obustave kartice. Samo opcijski."
+    "message": "Pokretanje male skripte na stranicama radi provjere nespremljenog unosa prije suspenzije kartice i radi dodavanja prefiksa naslovu ako ga uključite. Kad je uključeno Zaštiti kartice s obrascima, skripta se učitava na svakoj stranici koju otvorite kako bi primijetila kada upisujete. Odgovara samo da ili ne: ono što upisujete nikad se ne sprema niti šalje. Samo opcijski."
   },
   "privacyPermSidePanel": {
     "message": "Prikazivanje Drowzyja na bočnoj ploči Chromea."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "I sitnice"
+  },
+  "changelog180Title1": {
+    "message": "Cijeli mjerač vremena nakon odlaska"
+  },
+  "changelog180Desc1": {
+    "message": "Kartica sada dobiva cijelo vrijeme do automatske suspenzije nakon što prijeđete s nje. Prije je kartica koju ste koristili dulje od mjerača mogla zaspati unutar minute nakon što ste je napustili."
+  },
+  "changelog180Title2": {
+    "message": "Bolja zaštita onoga što upisujete"
+  },
+  "changelog180Desc2": {
+    "message": "Kad je uključeno Zaštiti kartice s obrascima, sada se broji i tekst u okvirima za komentare i uređivačima, na stranicama koje otvorite od sada. Kartica ostaje budna dok ne pošaljete, predate ili izbrišete ono što ste napisali. Ono što upisujete nikad se ne sprema."
+  },
+  "changelog180Desc3": {
+    "message": "Obje polovice podijeljenog prikaza ostaju budne dok su na zaslonu. Nakon Probudi sve ili Dopusti mirovanje kartice sada uvijek dobivaju cijeli mjerač. A Drowzy više ne uspavljuje karticu koju ste koristili neposredno prije instalacije."
+  },
+  "protectFormsHint": {
+    "message": "Drži karticu budnom dok u njoj ima nečega što ste upisali, a niste poslali, predali ili izbrisali. U karticama koje su već bile otvorene kad ste ovo uključili, okviri za komentare i uređivači pokriveni su nakon ponovnog učitavanja kartice."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Kartica ima nespremljeni unos. Kliknite ponovno da je ipak uspavate. Ono što ste upisali moglo bi se izgubiti."
   }
 }

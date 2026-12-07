@@ -866,6 +866,15 @@ body:not(.popup-ready) {
   outline-offset: 1px;
 }
 
+/* second press on a tab held for unsaved input: amber, like Replace, since
+   sleeping it may lose what was typed */
+.tab-suspend-btn.confirming,
+.tab-suspend-btn.confirming:hover {
+  opacity: 1;
+  color: var(--color-amber);
+  background: var(--color-amber-dim);
+}
+
 .tab-meta {
   flex-shrink: 0;
 }

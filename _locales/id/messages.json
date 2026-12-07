@@ -480,7 +480,7 @@
     "message": "Kebijakan Privasi"
   },
   "privacyUpdated": {
-    "message": "Terakhir diperbarui: April 2026"
+    "message": "Terakhir diperbarui: Desember 2026"
   },
   "privacyShortText": {
     "message": "Drowzy tidak mengumpulkan data apa pun. Tanpa analitik, tanpa pelacakan, tanpa server eksternal. Semuanya tetap di browser Anda."
@@ -510,7 +510,7 @@
     "message": "Opsi menu klik kanan untuk menangguhkan dan daftar putih."
   },
   "privacyPermScripting": {
-    "message": "Menyuntikkan skrip kecil untuk mendeteksi data formulir yang belum disimpan sebelum menangguhkan tab. Hanya berdasarkan persetujuan."
+    "message": "Menjalankan skrip kecil di halaman untuk memeriksa input yang belum disimpan sebelum tab ditangguhkan, dan untuk menambahkan awalan judul jika Anda mengaktifkannya. Saat Lindungi tab dengan formulir aktif, skrip dimuat di setiap halaman yang Anda buka agar tahu kapan Anda mengetik. Skrip hanya menjawab ya atau tidak: apa yang Anda ketik tidak pernah disimpan atau dikirim. Hanya berdasarkan persetujuan."
   },
   "privacyPermSidePanel": {
     "message": "Menampilkan Drowzy di panel samping Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Dan hal-hal kecil"
+  },
+  "changelog180Title1": {
+    "message": "Timer penuh setelah Anda pergi"
+  },
+  "changelog180Desc1": {
+    "message": "Tab kini mendapat seluruh waktu penangguhan otomatis setelah Anda beralih darinya. Sebelumnya, tab yang Anda pakai lebih lama dari timer bisa tertidur dalam satu menit setelah ditinggalkan."
+  },
+  "changelog180Title2": {
+    "message": "Ketikan Anda lebih terlindungi"
+  },
+  "changelog180Desc2": {
+    "message": "Dengan Lindungi tab dengan formulir aktif, teks di kotak komentar dan editor kini juga dihitung, di halaman yang Anda buka mulai sekarang. Tab tetap terjaga sampai Anda mengirim, menyerahkan, atau menghapus yang Anda ketik. Apa yang Anda ketik tidak pernah disimpan."
+  },
+  "changelog180Desc3": {
+    "message": "Kedua bagian tampilan terpisah tetap terjaga selama ada di layar. Setelah Bangunkan Semua atau Izinkan tidur, tab kini selalu mendapat timer penuh. Dan Drowzy tidak lagi menidurkan tab yang Anda pakai tepat sebelum memasangnya."
+  },
+  "protectFormsHint": {
+    "message": "Menjaga tab tetap terjaga selama ada sesuatu yang Anda ketik dan belum dikirim, diserahkan, atau dihapus. Di tab yang sudah terbuka saat Anda mengaktifkan ini, kotak komentar dan editor terlindungi setelah tab dimuat ulang."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Tab ini punya isian yang belum disimpan. Klik lagi untuk tetap menidurkannya. Yang Anda ketik bisa hilang."
   }
 }

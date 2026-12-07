@@ -127,7 +127,7 @@
       margin-bottom: 28px;
       background: var(--accent-dim);
       border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--accent);
+      border-inline-start: 3px solid var(--accent);
       border-radius: var(--radius-sm);
       font-size: 15px;
     }
@@ -258,7 +258,7 @@
       </svg>
       <h1 data-i18n="privacyTitle">Privacy Policy</h1>
     </div>
-    <p class="updated" data-i18n="privacyUpdated">Last updated: April 2026</p>
+    <p class="updated" data-i18n="privacyUpdated">Last updated: December 2026</p>
 
     <div class="tldr">
       <span data-i18n="privacyShortText"><strong>Drowzy doesn't collect any data.</strong> No analytics, no tracking, no external servers. Everything stays in your browser.</span>
@@ -277,7 +277,7 @@
         <li><code>storage</code><span data-i18n="privacyPermStorage">Saving your settings and sessions locally.</span></li>
         <li><code>alarms</code><span data-i18n="privacyPermAlarms">Periodic checks for inactive tabs (every 60 seconds).</span></li>
         <li><code>contextMenus</code><span data-i18n="privacyPermContextMenus">Right-click menu options for suspend and whitelist.</span></li>
-        <li><code>scripting</code><span data-i18n="privacyPermScripting">Injecting a small script to detect unsaved form data before suspending a tab. Opt-in only.</span></li>
+        <li><code>scripting</code><span data-i18n="privacyPermScripting">Running a small script in pages to check for unsaved input before a tab is suspended, and to add the title prefix if you turn that on. While Protect tabs with forms is on, the script loads in every page you open so it notices when you type. It only ever answers yes or no: what you type is never stored or sent. Opt-in only.</span></li>
         <li><code>sidePanel</code><span data-i18n="privacyPermSidePanel">Displaying Drowzy in Chrome's side panel.</span></li>
         <li><code>favicon</code><span data-i18n="privacyPermFavicon">Reading Chrome's own local favicon cache so site icons show correctly in the tab list. This reads a cache already on your computer and makes no network request.</span></li>
         <li><code>&lt;all_urls&gt;</code><span data-i18n="privacyPermHost">Optional host access, requested on-demand only when you enable Form Protection or Suspended-Tab Marking. Never requested at install. Revocable anytime.</span></li>

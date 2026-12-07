@@ -50,6 +50,62 @@ var WAIT_BADGES = {
   notLoaded: { icon: 'pauseCircle', labelKey: 'badgeNotLoaded', hintKey: 'waitNotLoadedHint' }
 };
 
+// A tab held for unsaved input is never put to sleep on a single press. The
+// first press says why it is still awake and arms that tab's button; a second
+// press within a few seconds puts it to sleep anyway, which may lose what was
+// typed. Drowzy itself never does this, whatever the time (formcheck.js). The
+// armed state lives here rather than in the DOM, so a list redraw in between
+// does not drop it.
+//
+// The second press has to be a decision of its own, so one gesture can never
+// count twice: it must come at least UNSAVED_MIN_GAP_MS after the warning, must
+// not be the second half of a double-click, and must start with a new mouse,
+// touch or key press made after the warning appeared (a key held down repeats
+// clicks without a new press). Presses that fail this are ignored, and the
+// warning stays up.
+var UNSAVED_CONFIRM_MS = 4000;
+var UNSAVED_MIN_GAP_MS = 600;
+var _unsavedArmed = { key: null, at: 0, fresh: false };
+var _currentTabId = null;
+
+function unsavedArmed(key) {
+  return _unsavedArmed.key === key && Date.now() - _unsavedArmed.at < UNSAVED_CONFIRM_MS;
+}
+
+function disarmUnsaved() {
+  _unsavedArmed = { key: null, at: 0, fresh: false };
+}
+
+// 'first' for a press on a button that is not armed, 'confirm' for a real
+// second press, 'ignore' for one that is too soon or part of the same gesture
+function unsavedPress(key, e) {
+  if (!unsavedArmed(key)) return 'first';
+  if (Date.now() - _unsavedArmed.at < UNSAVED_MIN_GAP_MS || (e && e.detail > 1) || !_unsavedArmed.fresh) return 'ignore';
+  disarmUnsaved();
+  return 'confirm';
+}
+
+document.addEventListener('pointerdown', function() {
+  if (_unsavedArmed.key) _unsavedArmed.fresh = true;
+}, true);
+document.addEventListener('keydown', function(e) {
+  if (_unsavedArmed.key && !e.repeat && (e.key === 'Enter' || e.key === ' ')) _unsavedArmed.fresh = true;
+}, true);
+
+function armUnsaved(key, btn) {
+  _unsavedArmed = { key: key, at: Date.now(), fresh: false };
+  showToast(t('confirmSleepUnsaved'), UNSAVED_CONFIRM_MS);
+  if (!btn) return;
+  var title = btn.title;
+  btn.classList.add('confirming');
+  btn.title = t('confirmSleepUnsaved');
+  setTimeout(function() {
+    if (unsavedArmed(key)) return;
+    btn.classList.remove('confirming');
+    btn.title = title;
+  }, UNSAVED_CONFIRM_MS + 50);
+}
+
 async function init() {
   try {
     // Apply persisted section states synchronously before any await so the
@@ -413,11 +469,19 @@ function renderTabList(tabs) {
       suspendBtn.innerHTML = icon('pause', 11);
       suspendBtn.title = t('ctxSuspendThis');
       suspendBtn.setAttribute('aria-label', t('ctxSuspendThis'));
+      if (unsavedArmed('tab:' + tab.id)) suspendBtn.classList.add('confirming');
       (function(tid) {
         suspendBtn.addEventListener('click', async function(e) {
           e.stopPropagation();
-          var res = await msg({ action: 'suspendTab', tabId: tid });
+          var press = unsavedPress('tab:' + tid, e);
+          if (press === 'ignore') return;
+          var anyway = press === 'confirm';
+          var res = await msg({ action: 'suspendTab', tabId: tid, ignoreUnsavedInput: anyway });
           if (!res || !res.success) {
+            if (res && res.reasonKey === 'suspendFailedForm' && !anyway) {
+              armUnsaved('tab:' + tid, this);
+              return;
+            }
             showToast(res && res.reasonKey ? t(res.reasonKey) : t('suspendFailedGeneric'));
           }
           await loadAll();
@@ -448,11 +512,14 @@ function renderTabList(tabs) {
       };
     })(tab);
     el.addEventListener('click', tabAction);
-    (function(action) {
+    (function(action, row) {
       el.addEventListener('keydown', function(e) {
+        // only keys pressed on the row itself: Enter on the row's own sleep
+        // button used to switch to the tab instead of putting it to sleep
+        if (e.target !== row) return;
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); }
       });
-    })(tabAction);
+    })(tabAction, el);
 
     container.appendChild(el);
   }
@@ -636,6 +703,7 @@ function renderCurrentTab(tabList, settings) {
 
   var active = tabList.find(function(tab) { return tab.status === 'active'; });
   if (!active) return;
+  _currentTabId = active.id;
 
   var domain = '\u2014';
   // The worker's verdict, and the exact stored entry behind it, so the button
@@ -677,7 +745,8 @@ function renderCurrentTab(tabList, settings) {
   // action the background would refuse. A held tab still counts as a target:
   // we only activate it, we do not sleep it.
   var hasSwitchTarget = (tabList || []).some(function(tt) {
-    return tt.id !== active.id && tt.status !== 'suspended' && tt.protectReason !== 'System page';
+    // the other half of a split view reads 'Active tab' too and is no target
+    return tt.id !== active.id && tt.status !== 'suspended' && tt.protectReason !== 'System page' && tt.protectReason !== 'Active tab';
   });
   // Show the button whenever the control belongs here and explain when it
   // cannot act, instead of vanishing. Two separate uninstall notes said Drowzy
@@ -1179,17 +1248,25 @@ function attachListeners() {
     await loadAll();
   });
 
-  document.getElementById('btnSuspendCurrent').addEventListener('click', async function() {
+  document.getElementById('btnSuspendCurrent').addEventListener('click', async function(e) {
     if (this.disabled) return;
+    // tied to the tab it was armed for: switching tabs in between must not
+    // carry "sleep it anyway" over to a different tab
+    var key = 'current:' + _currentTabId;
+    var press = unsavedPress(key, e);
+    if (press === 'ignore') return;
+    var anyway = press === 'confirm';
     this.disabled = true;
     try {
       // Re-suspends the active tab via the shared suspend-current path, which
       // switches to a neighbour first. In the popup this usually closes the
       // popup as focus moves to the newly-activated tab; in the side panel the
       // toast + refresh are visible.
-      var res = await msg({ action: 'suspendCurrent' });
+      var res = await msg({ action: 'suspendCurrent', ignoreUnsavedInput: anyway, tabId: _currentTabId });
       if (res && res.success) {
         showToast(t('suspendedOneToast', [bidiIsolate(fmtRam(res.mbFreed || MB_PER_TAB))]));
+      } else if (res && res.reasonKey === 'suspendFailedForm' && !anyway) {
+        armUnsaved(key, this);
       } else {
         // never fail silently - "I clicked it and nothing happened" was a
         // recurring uninstall note

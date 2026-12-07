@@ -480,7 +480,7 @@
     "message": "Zásady ochrany osobních údajů"
   },
   "privacyUpdated": {
-    "message": "Poslední aktualizace: duben 2026"
+    "message": "Poslední aktualizace: prosinec 2026"
   },
   "privacyShortText": {
     "message": "Drowzy neshromažďuje žádná data. Žádné analytiky, žádné sledování, žádné externí servery. Vše zůstává ve vašem prohlížeči."
@@ -510,7 +510,7 @@
     "message": "Možnosti nabídky pravým kliknutím pro pozastavení a bílou listinu."
   },
   "privacyPermScripting": {
-    "message": "Vložení malého skriptu pro detekci neuložených dat formuláře před pozastavením karty. Pouze volitelně."
+    "message": "Spouštění malého skriptu na stránkách, který před uspáním karty zkontroluje neuložený vstup a přidá předponu k názvu, pokud ji zapnete. Se zapnutou volbou Chránit karty s formuláři se skript načte na každé stránce, kterou otevřete, aby poznal, kdy píšete. Odpovídá jen ano, nebo ne: to, co píšete, se nikdy neukládá ani neodesílá. Pouze volitelně."
   },
   "privacyPermSidePanel": {
     "message": "Zobrazení Drowzy v bočním panelu Chromu."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "A ty drobnosti"
+  },
+  "changelog180Title1": {
+    "message": "Celý časovač až od odchodu"
+  },
+  "changelog180Desc1": {
+    "message": "Karta teď dostane celý čas do automatického uspání až od chvíle, kdy z ní přepnete. Dříve mohla karta, kterou jste používali déle než časovač, usnout do minuty od opuštění."
+  },
+  "changelog180Title2": {
+    "message": "Lepší ochrana toho, co píšete"
+  },
+  "changelog180Desc2": {
+    "message": "Se zapnutou volbou Chránit karty s formuláři se teď počítá i text v polích pro komentáře a v editorech, na stránkách, které otevřete od teď. Karta zůstane vzhůru, dokud napsané neodešlete nebo nesmažete. To, co píšete, se nikdy neukládá."
+  },
+  "changelog180Desc3": {
+    "message": "Obě poloviny rozděleného zobrazení zůstanou vzhůru, dokud jsou na obrazovce. Po Probudit vše nebo Povolit uspání teď karty vždy dostanou celý časovač. A Drowzy už neuspí kartu, kterou jste používali těsně před jeho instalací."
+  },
+  "protectFormsHint": {
+    "message": "Drží kartu vzhůru, dokud v ní je něco, co jste napsali a neodeslali ani nesmazali. V kartách, které byly otevřené už před zapnutím, se pole pro komentáře a editory pokryjí po novém načtení karty."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Tato karta obsahuje neuložený text. Kliknutím znovu ji přesto uspíte. Napsané se může ztratit."
   }
 }

@@ -563,7 +563,7 @@
     "message": "Privacy Policy"
   },
   "privacyUpdated": {
-    "message": "Last updated: April 2026"
+    "message": "Last updated: December 2026"
   },
   "privacyShortText": {
     "message": "Drowzy doesn't collect any data. No analytics, no tracking, no external servers. Everything stays in your browser."
@@ -593,7 +593,7 @@
     "message": "Right-click menu options for suspend and whitelist."
   },
   "privacyPermScripting": {
-    "message": "Injecting a small script to detect unsaved form data before suspending a tab. Opt-in only."
+    "message": "Running a small script in pages to check for unsaved input before a tab is suspended, and to add the title prefix if you turn that on. While Protect tabs with forms is on, the script loads in every page you open so it notices when you type. It only ever answers yes or no: what you type is never stored or sent. Opt-in only."
   },
   "privacyPermSidePanel": {
     "message": "Displaying Drowzy in Chrome's side panel."
@@ -1048,5 +1048,26 @@
   },
   "changelog170Title3": {
     "message": "And the small stuff"
+  },
+  "changelog180Title1": {
+    "message": "Your full timer, after you leave"
+  },
+  "changelog180Desc1": {
+    "message": "A tab now gets the whole auto-suspend time after you switch away from it. Before, a tab you had been using for longer than the timer could go to sleep within a minute of leaving it."
+  },
+  "changelog180Title2": {
+    "message": "Better at protecting what you type"
+  },
+  "changelog180Desc2": {
+    "message": "With Protect tabs with forms on, text in comment boxes and editors now counts too, in pages you open from now on. The tab stays awake until you send, submit or clear what you typed. What you type is never stored."
+  },
+  "changelog180Desc3": {
+    "message": "Both halves of a split view stay awake while they are on screen. After Wake All or Allow sleep, tabs now always get the full timer. And Drowzy no longer sleeps the tab you were using right before you installed it."
+  },
+  "protectFormsHint": {
+    "message": "Keeps a tab awake while it has something you typed and have not sent, submitted or cleared. In tabs that were already open when you turned this on, comment boxes and editors are covered once the tab reloads."
+  },
+  "confirmSleepUnsaved": {
+    "message": "This tab has unsaved input. Click again to put it to sleep anyway. What you typed may be lost."
   }
 }

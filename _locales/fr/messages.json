@@ -480,7 +480,7 @@
     "message": "Politique de confidentialité"
   },
   "privacyUpdated": {
-    "message": "Dernière mise à jour : avril 2026"
+    "message": "Dernière mise à jour : décembre 2026"
   },
   "privacyShortText": {
     "message": "Drowzy ne collecte aucune donnée. Pas d'analytique, pas de pistage, pas de serveurs externes. Tout reste dans votre navigateur."
@@ -510,7 +510,7 @@
     "message": "Options du menu clic droit pour suspendre et la liste blanche."
   },
   "privacyPermScripting": {
-    "message": "Injection d'un petit script pour détecter les données de formulaire non enregistrées avant de suspendre un onglet. Sur invitation uniquement."
+    "message": "Exécution d'un petit script dans les pages pour vérifier s'il reste des saisies non enregistrées avant de suspendre un onglet, et pour ajouter le préfixe au titre si vous l'activez. Quand Protéger les onglets avec formulaires est activé, le script se charge dans chaque page que vous ouvrez pour remarquer quand vous tapez. Il répond seulement oui ou non : ce que vous tapez n'est jamais enregistré ni envoyé. Uniquement si vous l'activez."
   },
   "privacyPermSidePanel": {
     "message": "Affichage de Drowzy dans le panneau latéral de Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Et les petites choses"
+  },
+  "changelog180Title1": {
+    "message": "Tout le minuteur, après votre départ"
+  },
+  "changelog180Desc1": {
+    "message": "Un onglet dispose désormais de tout le délai de suspension automatique après que vous l'avez quitté. Avant, un onglet utilisé plus longtemps que le minuteur pouvait se mettre en veille moins d'une minute après que vous l'aviez quitté."
+  },
+  "changelog180Title2": {
+    "message": "Ce que vous tapez est mieux protégé"
+  },
+  "changelog180Desc2": {
+    "message": "Avec Protéger les onglets avec formulaires activé, le texte des zones de commentaire et des éditeurs compte aussi, dans les pages que vous ouvrez à partir de maintenant. L'onglet reste éveillé jusqu'à ce que vous envoyiez, soumettiez ou effaciez ce que vous avez tapé. Ce que vous tapez n'est jamais enregistré."
+  },
+  "changelog180Desc3": {
+    "message": "Les deux moitiés d'un affichage partagé restent éveillées tant qu'elles sont à l'écran. Après Tout réveiller ou Autoriser la mise en veille, les onglets ont désormais toujours tout le minuteur. Et Drowzy ne met plus en veille l'onglet que vous utilisiez juste avant de l'installer."
+  },
+  "protectFormsHint": {
+    "message": "Garde l'onglet éveillé tant qu'il contient quelque chose que vous avez tapé sans l'envoyer, le soumettre ou l'effacer. Dans les onglets déjà ouverts quand vous l'avez activé, les zones de commentaire et les éditeurs sont couverts une fois l'onglet rechargé."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Cet onglet contient une saisie non enregistrée. Cliquez à nouveau pour le mettre en veille quand même. Ce que vous avez tapé pourrait être perdu."
   }
 }

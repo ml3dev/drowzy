@@ -480,7 +480,7 @@
     "message": "Chính sách quyền riêng tư"
   },
   "privacyUpdated": {
-    "message": "Cập nhật lần cuối: Tháng 4 năm 2026"
+    "message": "Cập nhật lần cuối: Tháng 12 năm 2026"
   },
   "privacyShortText": {
     "message": "Drowzy không thu thập bất kỳ dữ liệu nào. Không phân tích, không theo dõi, không máy chủ bên ngoài. Mọi thứ đều ở trong trình duyệt của bạn."
@@ -510,7 +510,7 @@
     "message": "Tùy chọn menu nhấp chuột phải để tạm ngưng và danh sách trắng."
   },
   "privacyPermScripting": {
-    "message": "Tiêm một tập lệnh nhỏ để phát hiện dữ liệu biểu mẫu chưa lưu trước khi tạm ngưng tab. Chỉ chọn tham gia."
+    "message": "Chạy một tập lệnh nhỏ trong trang để kiểm tra dữ liệu chưa lưu trước khi tạm ngưng tab, và để thêm tiền tố vào tiêu đề nếu bạn bật tùy chọn đó. Khi bật Bảo vệ tab có biểu mẫu, tập lệnh được tải trong mọi trang bạn mở để nhận biết khi bạn gõ. Nó chỉ trả lời có hoặc không: những gì bạn gõ không bao giờ được lưu hay gửi đi. Chỉ khi bạn chọn tham gia."
   },
   "privacyPermSidePanel": {
     "message": "Hiển thị Drowzy trong bảng bên của Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Và mấy thứ nhỏ"
+  },
+  "changelog180Title1": {
+    "message": "Đủ thời gian hẹn giờ sau khi bạn rời đi"
+  },
+  "changelog180Desc1": {
+    "message": "Giờ đây một tab sẽ có đủ thời gian tự động tạm ngưng sau khi bạn chuyển sang tab khác. Trước đây, một tab bạn đã dùng lâu hơn thời gian hẹn giờ có thể ngủ trong vòng một phút sau khi bạn rời đi."
+  },
+  "changelog180Title2": {
+    "message": "Những gì bạn gõ được bảo vệ tốt hơn"
+  },
+  "changelog180Desc2": {
+    "message": "Khi bật Bảo vệ tab có biểu mẫu, văn bản trong ô bình luận và trình soạn thảo giờ cũng được tính, ở các trang bạn mở từ bây giờ. Tab sẽ thức cho đến khi bạn gửi, nộp hoặc xóa những gì đã gõ. Những gì bạn gõ không bao giờ được lưu lại."
+  },
+  "changelog180Desc3": {
+    "message": "Cả hai nửa của chế độ xem chia đôi đều thức khi đang hiện trên màn hình. Sau Đánh thức tất cả hoặc Cho phép ngủ, các tab giờ luôn có đủ thời gian hẹn giờ. Và Drowzy không còn cho ngủ tab bạn đang dùng ngay trước khi cài đặt."
+  },
+  "protectFormsHint": {
+    "message": "Giữ tab thức khi trong đó còn nội dung bạn đã gõ mà chưa gửi, chưa nộp hoặc chưa xóa. Ở các tab đã mở sẵn trước khi bạn bật tùy chọn này, ô bình luận và trình soạn thảo được bảo vệ sau khi tải lại tab."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Tab này có nội dung nhập chưa lưu. Nhấp lại để vẫn cho tab ngủ. Những gì bạn đã gõ có thể bị mất."
   }
 }

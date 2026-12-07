@@ -480,7 +480,7 @@
     "message": "Privacybeleid"
   },
   "privacyUpdated": {
-    "message": "Laatst bijgewerkt: april 2026"
+    "message": "Laatst bijgewerkt: december 2026"
   },
   "privacyShortText": {
     "message": "Drowzy verzamelt geen gegevens. Geen analytics, geen tracking, geen externe servers. Alles blijft in je browser."
@@ -510,7 +510,7 @@
     "message": "Rechtsklikmenu-opties voor opschorten en de witte lijst."
   },
   "privacyPermScripting": {
-    "message": "Een klein script injecteren om niet-opgeslagen formuliergegevens te detecteren voordat een tabblad wordt opgeschort. Alleen opt-in."
+    "message": "Een klein script in pagina's uitvoeren om te controleren of er niet-opgeslagen invoer is voordat een tabblad wordt opgeschort, en om het titelvoorvoegsel toe te voegen als je dat aanzet. Als Tabbladen met formulieren beschermen aan staat, wordt het script geladen in elke pagina die je opent, zodat het merkt wanneer je typt. Het antwoordt alleen ja of nee: wat je typt, wordt nooit opgeslagen of verzonden. Alleen opt-in."
   },
   "privacyPermSidePanel": {
     "message": "Drowzy weergeven in het zijpaneel van Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "En de kleine dingen"
+  },
+  "changelog180Title1": {
+    "message": "De hele timer, nadat je weggaat"
+  },
+  "changelog180Desc1": {
+    "message": "Een tabblad krijgt nu de volledige tijd tot automatisch opschorten nadat je naar een ander bent gegaan. Eerder kon een tabblad dat je langer dan de timer had gebruikt, binnen een minuut nadat je het verliet in slaap vallen."
+  },
+  "changelog180Title2": {
+    "message": "Wat je typt, is beter beschermd"
+  },
+  "changelog180Desc2": {
+    "message": "Met Tabbladen met formulieren beschermen aan telt nu ook tekst in reactievakken en editors mee, in pagina's die je vanaf nu opent. Het tabblad blijft wakker tot je verstuurt, indient of wist wat je typte. Wat je typt, wordt nooit opgeslagen."
+  },
+  "changelog180Desc3": {
+    "message": "Beide helften van een gesplitste weergave blijven wakker zolang ze in beeld zijn. Na Alles activeren of Slapen toestaan krijgen tabbladen nu altijd de hele timer. En Drowzy laat het tabblad dat je vlak voor de installatie gebruikte niet meer slapen."
+  },
+  "protectFormsHint": {
+    "message": "Houdt het tabblad wakker zolang er iets in staat dat je hebt getypt en niet hebt verstuurd, ingediend of gewist. In tabbladen die al open waren toen je dit aanzette, vallen reactievakken en editors eronder zodra het tabblad opnieuw is geladen."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Dit tabblad heeft niet-opgeslagen invoer. Klik nogmaals om het toch te laten slapen. Wat je hebt getypt, kan verloren gaan."
   }
 }

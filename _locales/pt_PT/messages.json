@@ -480,7 +480,7 @@
     "message": "Política de Privacidade"
   },
   "privacyUpdated": {
-    "message": "Última atualização: abril de 2026"
+    "message": "Última atualização: dezembro de 2026"
   },
   "privacyShortText": {
     "message": "O Drowzy não recolhe quaisquer dados. Sem analíticas, sem rastreio, sem servidores externos. Tudo permanece no seu navegador."
@@ -510,7 +510,7 @@
     "message": "Opções do menu de clique direito para suspender e lista branca."
   },
   "privacyPermScripting": {
-    "message": "Injetar um pequeno script para detetar dados de formulário não guardados antes de suspender um separador. Apenas opt-in."
+    "message": "Executar um pequeno script nas páginas para verificar se há dados não guardados antes de suspender um separador, e para acrescentar o prefixo ao título se ativar essa opção. Com Proteger separadores com formulários ativado, o script é carregado em cada página que abre, para notar quando escreve. Responde apenas sim ou não: o que escreve nunca é guardado nem enviado. Apenas opt-in."
   },
   "privacyPermSidePanel": {
     "message": "Mostrar Drowzy no painel lateral do Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "E as pequenas coisas"
+  },
+  "changelog180Title1": {
+    "message": "O temporizador inteiro, depois de sair"
+  },
+  "changelog180Desc1": {
+    "message": "Agora um separador recebe todo o tempo da suspensão automática depois de mudar para outro. Antes, um separador usado durante mais tempo do que o temporizador podia adormecer menos de um minuto depois de o deixar."
+  },
+  "changelog180Title2": {
+    "message": "O que escreve fica mais protegido"
+  },
+  "changelog180Desc2": {
+    "message": "Com Proteger separadores com formulários ativado, o texto em caixas de comentários e editores passa também a contar, nas páginas que abrir a partir de agora. O separador fica acordado até enviar ou apagar o que escreveu. O que escreve nunca é guardado."
+  },
+  "changelog180Desc3": {
+    "message": "As duas metades de uma vista dividida ficam acordadas enquanto estão no ecrã. Depois de Acordar todos ou Permitir suspensão, os separadores recebem agora sempre o temporizador inteiro. E o Drowzy já não adormece o separador que estava a usar mesmo antes de o instalar."
+  },
+  "protectFormsHint": {
+    "message": "Mantém o separador acordado enquanto tiver algo que escreveu e não enviou nem apagou. Nos separadores que já estavam abertos quando ativou esta opção, as caixas de comentários e os editores ficam cobertos depois de o separador ser recarregado."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Este separador tem texto não guardado. Clique novamente para o suspender mesmo assim. O que escreveu pode perder-se."
   }
 }

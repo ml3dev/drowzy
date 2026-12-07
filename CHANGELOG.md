@@ -2,6 +2,55 @@
 
 All notable changes to Drowzy are documented here.
 
+## [1.8.0] - 2026-12-06
+
+A reliability release. The auto-suspend timer now starts when you leave a tab, tabs you wake keep their fresh timer, both halves of a split view stay awake, and Protect tabs with forms now covers comment boxes and text editors. No new permissions, no telemetry, and Drowzy still uses Chrome's own tab discarding.
+
+### Fixed
+- **A tab could go to sleep within a minute of switching away from it (#5).** Drowzy counted a tab's idle time from when you last opened it rather than from when you left it, so a tab you had been using for longer than your timer was already overdue the moment you switched away. The timer now starts when you leave a tab. We reproduced the report on Windows with Chrome 158, the version in the report, and a 10 minute timer: in 1.7.0 a tab used for 11 minutes went to sleep 59 seconds after switching away, and in 1.8.0 it waited the full 10 minutes. The report came from macOS, where the fix has not been confirmed yet.
+- **A tab you had just woken could go back to sleep too early.** After Wake All, Allow sleep or "Not now" on the warning banner, a tab's timer starts over. If Chrome had paused Drowzy in the meantime, which it does after about 30 seconds of quiet, that fresh start could be lost and the tab could fall asleep again within a minute. Timers now survive those pauses.
+- **Split view: the tab next to the one you were using could be put to sleep while on screen.** In Chrome's split view both tabs are visible, but only one is the active tab. Drowzy now treats both halves as in use, shows the other half as Active in the tab list, and starts both timers when you leave the split.
+- **The tab you were using right before installing Drowzy could be put to sleep 30 seconds later.** The quick first pass after installing now leaves the most recently used tab in each window to the normal timer.
+- **Protect tabs with forms missed text in comment boxes and editors.** Many sites use rich-text editors rather than plain form fields. 1.7.0 checked a page only right before putting it to sleep and could not tell that anything had been typed into such an editor, so a half-written reply could be lost.
+- **Pressing Enter on a tab's sleep button in the list opened the tab instead.** The keyboard now reaches the button, in both the popup and the side panel.
+- **The privacy policy read left to right in Arabic, Hebrew and Persian.** It now follows the reading direction of the language.
+
+### Changed
+- **Protect tabs with forms notices typing as it happens.** While the setting is on, a small script loads in each page you open so it can tell when you type. It only ever answers one question, whether the tab has unsaved input, with a yes or no. What you type is never stored, logged or sent anywhere, and the setting uses the same optional page access it always has.
+  - A tab stays awake until what you typed is sent, submitted, cleared or put back as it was. There is no time limit: a draft is never put to sleep just because time has passed.
+  - Text the browser fills back in counts too. After going back or forward, waking a sleeping tab or restoring a session, Chrome refills text boxes with what you typed before, and those tabs stay awake as well.
+  - Only your own typing counts. Text a page fills in by itself does not, and neither do search boxes or sliders. Checkboxes, menus and file pickers count when they are part of a form; changed menus and picked files are new in 1.8.0.
+- **Sleep anyway.** When an editor saves your work automatically but keeps the text on screen, Drowzy cannot tell that it is saved, so the tab stays awake and the list marks it Unsaved. Pressing its sleep button shows a warning, and pressing it again a moment later puts it to sleep anyway. A double-click or a held-down key does not count as the second press. Suspend this tab works the same way. Nothing automatic ever overrides unsaved input.
+- **Protect tabs with forms has a tooltip** that says what it covers.
+- **The countdown in the tab list starts when you leave a tab**, matching the timer.
+- **The privacy policy describes the form script as it now works** and is dated December 2026.
+
+### Known limitations
+- In tabs that were already open when you turned on Protect tabs with forms, or when Drowzy updated to 1.8.0, ordinary form fields are covered, but comment boxes and editors are covered only after the tab reloads.
+- Not covered: text boxes inside embedded frames, fields hidden inside some page components, and pages Chrome does not let extensions into, such as the Chrome Web Store.
+- After a browser restart, Chrome itself does not bring back text in rich-text editors or in fields that opt out of autofill, so that text is gone before Drowzy starts.
+- A page that fills a visible text box by itself stays awake after going back, restoring or waking, until the box is cleared or you press its sleep button twice.
+- A restored tab that Chrome has not loaded yet has no page to check, so Suspend tabs on startup can still put it to sleep. Chrome keeps the text it saved for that tab, and in testing the draft was there when the tab was opened.
+
+### i18n
+- New in all 57 locales: the Protect tabs with forms tooltip (`protectFormsHint`), the sleep anyway warning (`confirmSleepUnsaved`), and the What's New items `changelog180Title1`, `changelog180Desc1`, `changelog180Title2`, `changelog180Desc2` and `changelog180Desc3`. The third item reuses `changelog170Title3`.
+- Updated in all 57 locales: `privacyPermScripting` and `privacyUpdated`.
+- The new strings have not had a native review yet, and the 11 best-effort locales (am, bn, gu, kn, ml, mr, or, ta, te, fil, sw) still need one.
+- What's New gets a three-item 1.8.0 section and 1.7.0 collapses like the releases before it. 1.8.0 is not in `SHOW_CHANGELOG_VERSIONS`, so the page does not open by itself after this update.
+
+### Docs
+- README: how the timer counts, when Drowzy runs a script in pages, the `scripting` permission, what form protection does not cover, and how to run the tests.
+- Website: the form protection wording on the homepage and in the FAQ no longer promises more than it covers.
+- CONTRIBUTING: the test suites, and where to find the browser restart checklist.
+
+### Audit
+- `scripts/validate.js` clean with 0 warnings. No permission change; `manifest.json` changed only in `version`.
+- New regression suite in `tests/`: 41 tests that run Drowzy's background code in a simulated browser, including Chrome pausing and restarting it. 27 of them fail on 1.7.0, each where one of the problems above was or where 1.8.0 adds something. The release workflow now runs them and stops the release if any fail.
+- New real-browser harness in `tests/browser`, which always uses a throwaway profile and never your own. Chrome 158: 73 of 73 checks in one full run. Opera GX 141: 70 of 70, with split view skipped because Opera GX cannot create one from an extension.
+- Typed text across real browser restarts and discards was measured in Chrome 158 to find what Chrome keeps and what it loses (see Known limitations). Refilled drafts were tested with Drowzy after going back and after waking a tab. A restored session reports itself to pages the same way, but a restart with Drowzy installed could not be automated; the harness README has a checklist for doing it by hand.
+- The release package itself, built from these files with no test changes, passed the regression suite and 52 of 52 real-browser checks (manual sleep, sleep anyway, form protection and the reported case) in both Chrome 158 and Opera GX 141.
+- Not tested: macOS and the reporter's own setup.
+
 ## [1.7.0] - 2026-11-04
 
 Your own tab prefix, any timer you want, and a real test of the Opera GX crash report. A prefix you choose replaces `[zzz]`, Custom sets auto-suspend to any number of minutes up to a week, a tab that ends up staying awake no longer keeps its label, and Opera gets two small fixes. No new permissions, no telemetry, and the native `chrome.tabs.discard` approach is unchanged.

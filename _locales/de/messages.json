@@ -480,7 +480,7 @@
     "message": "Datenschutzrichtlinie"
   },
   "privacyUpdated": {
-    "message": "Zuletzt aktualisiert: April 2026"
+    "message": "Zuletzt aktualisiert: Dezember 2026"
   },
   "privacyShortText": {
     "message": "Drowzy sammelt keine Daten. Keine Analysen, kein Tracking, keine externen Server. Alles bleibt in Ihrem Browser."
@@ -510,7 +510,7 @@
     "message": "Rechtsklick-Menüoptionen zum Suspendieren und für die Whitelist."
   },
   "privacyPermScripting": {
-    "message": "Einfügen eines kleinen Skripts zur Erkennung ungespeicherter Formulardaten vor dem Suspendieren eines Tabs. Nur Opt-in."
+    "message": "Ausführen eines kleinen Skripts auf Seiten, um vor dem Suspendieren eines Tabs nach ungespeicherten Eingaben zu sehen und, falls Sie es einschalten, das Titelpräfix zu setzen. Ist Tabs mit Formularen schützen an, wird das Skript in jeder Seite geladen, die Sie öffnen, damit es bemerkt, wenn Sie tippen. Es antwortet nur mit Ja oder Nein: Was Sie tippen, wird nie gespeichert oder gesendet. Nur Opt-in."
   },
   "privacyPermSidePanel": {
     "message": "Anzeigen von Drowzy im Seitenbereich von Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Und die kleinen Dinge"
+  },
+  "changelog180Title1": {
+    "message": "Der volle Timer, nachdem du gehst"
+  },
+  "changelog180Desc1": {
+    "message": "Ein Tab bekommt jetzt die ganze Zeit bis zum automatischen Suspendieren, nachdem du zu einem anderen gewechselt hast. Vorher konnte ein Tab, den du länger als den Timer benutzt hattest, schon eine Minute nach dem Verlassen schlafen gehen."
+  },
+  "changelog180Title2": {
+    "message": "Was du tippst, ist besser geschützt"
+  },
+  "changelog180Desc2": {
+    "message": "Mit Tabs mit Formularen schützen zählt jetzt auch Text in Kommentarfeldern und Editoren, in Seiten, die du ab jetzt öffnest. Der Tab bleibt wach, bis du das Getippte sendest, abschickst oder löschst. Was du tippst, wird nie gespeichert."
+  },
+  "changelog180Desc3": {
+    "message": "Beide Hälften einer geteilten Ansicht bleiben wach, solange sie zu sehen sind. Nach Alle aufwecken oder Schlafen erlauben bekommen Tabs jetzt immer den vollen Timer. Und Drowzy schickt den Tab, den du direkt vor der Installation benutzt hast, nicht mehr schlafen."
+  },
+  "protectFormsHint": {
+    "message": "Hält einen Tab wach, solange darin etwas Getipptes steht, das noch nicht gesendet, abgeschickt oder gelöscht wurde. In Tabs, die beim Einschalten schon offen waren, sind Kommentarfelder und Editoren erst nach einem Neuladen des Tabs abgedeckt."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Dieser Tab hat nicht gespeicherte Eingaben. Erneut klicken, um ihn trotzdem schlafen zu legen. Das Getippte kann verloren gehen."
   }
 }

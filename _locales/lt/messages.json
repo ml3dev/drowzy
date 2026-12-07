@@ -480,7 +480,7 @@
     "message": "Privatumo politika"
   },
   "privacyUpdated": {
-    "message": "Paskutinį kartą atnaujinta: 2026 m. balandis"
+    "message": "Paskutinį kartą atnaujinta: 2026 m. gruodis"
   },
   "privacyShortText": {
     "message": "Drowzy nerenka jokių duomenų. Jokios analitikos, jokio sekimo, jokių išorinių serverių. Viskas lieka jūsų naršyklėje."
@@ -510,7 +510,7 @@
     "message": "Dešiniojo paspaudimo meniu parinktys sustabdymui ir baltajam sąrašui."
   },
   "privacyPermScripting": {
-    "message": "Mažo scenarijaus įterpimas, siekiant aptikti neišsaugotus formos duomenis prieš sustabdant skirtuką. Tik pasirinktinai."
+    "message": "Mažo scenarijaus vykdymas puslapiuose, kad prieš sustabdant kortelę būtų patikrinta, ar nėra neišsaugotų įvesčių, ir pridėtas pavadinimo priešdėlis, jei jį įjungiate. Kai įjungta Apsaugoti korteles su formomis, scenarijus įkeliamas kiekviename jūsų atidarytame puslapyje, kad pastebėtų, kada rašote. Jis atsako tik taip arba ne: tai, ką rašote, niekada neišsaugoma ir nesiunčiama. Tik pasirinktinai."
   },
   "privacyPermSidePanel": {
     "message": "Drowzy rodymas Chrome šoniniame skydelyje."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Ir smulkmenos"
+  },
+  "changelog180Title1": {
+    "message": "Visas laikmatis, kai išeinate"
+  },
+  "changelog180Desc1": {
+    "message": "Kortelė dabar gauna visą automatinio sustabdymo laiką nuo tada, kai iš jos persijungiate. Anksčiau kortelė, kurią naudojote ilgiau nei laikmatis, galėjo užmigti per minutę nuo išėjimo."
+  },
+  "changelog180Title2": {
+    "message": "Tai, ką rašote, geriau apsaugota"
+  },
+  "changelog180Desc2": {
+    "message": "Kai įjungta Apsaugoti korteles su formomis, dabar skaičiuojamas ir tekstas komentarų laukuose bei redaktoriuose puslapiuose, kuriuos atidarysite nuo šiol. Kortelė lieka budri, kol išsiųsite, pateiksite arba ištrinsite, ką parašėte. Tai, ką rašote, niekada neišsaugoma."
+  },
+  "changelog180Desc3": {
+    "message": "Abi padalyto rodinio pusės lieka budrios, kol yra ekrane. Po Pažadinti visas arba Leisti užmigti kortelės dabar visada gauna visą laikmatį. Ir Drowzy nebemigdo kortelės, kurią naudojote prieš pat jį įdiegdami."
+  },
+  "protectFormsHint": {
+    "message": "Laiko kortelę budrią, kol joje yra kas nors, ką įvedėte, bet neišsiuntėte, nepateikėte ar neištrynėte. Kortelėse, kurios jau buvo atidarytos, kai tai įjungėte, komentarų laukai ir redaktoriai apsaugomi iš naujo įkėlus kortelę."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Kortelėje yra neišsaugota įvestis. Spustelėkite dar kartą, kad vis tiek ją užmigdytumėte. Tai, ką parašėte, gali būti prarasta."
   }
 }

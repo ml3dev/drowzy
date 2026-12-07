@@ -1,4 +1,9 @@
 // content script -- form data check + tab title marking
+//
+// Arrives one of two ways. While Protect tabs with forms is on, the worker
+// registers it to load at the start of every http and https page, so it sees
+// edits as they happen. Otherwise, and in pages that were already open, it is
+// injected on demand right before a tab would sleep.
 
 // Guard against double-injection (service worker restart re-injects). Keyed
 // to the version: after an update, a copy left behind by the old version can
@@ -91,56 +96,167 @@ function showSuspendWarning() {
   setTimeout(function() { if (el.parentNode) el.remove(); }, 2700);
 }
 
-var _ceSnapshots = null;
+// Unsaved input
+//
+// The worker asks one question before a tab sleeps: does it have input that
+// would be lost? Nothing typed is ever stored, logged or sent anywhere to
+// answer it. What is kept here is a short list of references to the fields
+// someone edited, and a field is looked at only when the question is asked, to
+// see whether it still differs from what the page started with. The answer
+// that leaves this page is a plain yes or no.
+//
+// Input stops holding a tab when there is evidence it is no longer at risk: it
+// was sent, submitted, reset, cleared or put back the way it was, or its field
+// is gone from the page. Time alone never lets it go. An editor that saves on
+// its own and keeps the text on screen therefore holds its tab until the user
+// says otherwise: the tab list shows why it is awake, and pressing its sleep
+// button twice puts it to sleep anyway (ignoreUnsavedInput in background.js).
 
-function snapshotContentEditables() {
-  if (_ceSnapshots) return;
-  _ceSnapshots = new WeakMap();
-  var editables = document.querySelectorAll('[contenteditable="true"]');
-  for (var i = 0; i < editables.length; i++) {
-    _ceSnapshots.set(editables[i], editables[i].textContent);
+// A copy registered while Protect tabs with forms is on starts before the page
+// is parsed and sees every edit. A copy injected into a page that was already
+// open missed whatever was typed before it arrived.
+var _seenFromStart = document.readyState === 'loading';
+
+// A page the browser brought back from history: a restored session, back or
+// forward, or a sleeping tab waking up. Chrome refills ordinary text fields in
+// such a page with what was typed before, and no input event says so, so the
+// refilled text would otherwise read as nothing typed. Chrome reports all of
+// these loads as 'back_forward'; a plain reload, which refills nothing, is
+// 'reload'. Only the navigation type is read here, nothing about the page.
+var _historyLoad = (function() {
+  try {
+    var nav = performance.getEntriesByType('navigation')[0];
+    return !!nav && nav.type === 'back_forward';
+  } catch (e) { return false; }
+})();
+
+// Edited fields, most recent last. References only. When the list grows long,
+// fields that are gone or settled are dropped first, so a field that still
+// holds unsaved input is only ever dropped on a page with hundreds of them.
+var _edited = [];
+var EDITED_MAX = 256;
+
+// Inputs that never hold a tab. A search query is not work anyone loses, and
+// sliders are mostly players and zoom controls rather than form fields.
+var SKIP_TYPES = { search: 1, hidden: 1, submit: 1, button: 1, reset: 1, image: 1, range: 1 };
+var TEXT_TYPES = { text: 1, email: 1, url: 1, tel: 1, password: 1, number: 1 };
+var CHOICE_TYPES = { checkbox: 1, radio: 1, file: 1, color: 1, date: 1, 'datetime-local': 1, month: 1, time: 1, week: 1 };
+
+function isSearchField(el) {
+  var role = (el.getAttribute('role') || '').toLowerCase();
+  if (role === 'searchbox' || role === 'combobox') return true;
+  return !!(el.closest && el.closest('[role="search"], search'));
+}
+
+// 'text' for anything typed into, which counts wherever it is. 'choice' for
+// checkboxes, radios, menus, files, dates and colours, which count only inside
+// a form: outside one they are usually page controls (a sort order, a menu
+// toggle) rather than something being filled in. null for the rest.
+function fieldKind(el) {
+  if (el.isContentEditable) return 'text';
+  var tag = el.tagName;
+  if (tag === 'TEXTAREA') return isSearchField(el) ? null : 'text';
+  if (tag === 'SELECT') return el.form ? 'choice' : null;
+  if (tag !== 'INPUT') return null;
+  var type = el.type;
+  if (SKIP_TYPES[type]) return null;
+  if (TEXT_TYPES[type] || !CHOICE_TYPES[type]) return isSearchField(el) ? null : 'text';
+  return el.form ? 'choice' : null;
+}
+
+// Only real user input counts (isTrusted), and the field is taken from the
+// event's composed path so an input inside an open shadow root is still the
+// input itself. A field inside a closed shadow root cannot be looked at, so
+// it is not tracked.
+function noteEdit(e) {
+  if (!e.isTrusted) return;
+  var path = e.composedPath ? e.composedPath() : null;
+  var el = (path && path[0]) || e.target;
+  if (!el || el.nodeType !== 1) return;
+  if (_edited[_edited.length - 1] === el) return;
+  if (!fieldKind(el)) return;
+  var i = _edited.indexOf(el);
+  if (i !== -1) _edited.splice(i, 1);
+  _edited.push(el);
+  if (_edited.length > EDITED_MAX) {
+    _edited = _edited.filter(stillUnsaved);
+    if (_edited.length > EDITED_MAX) _edited.splice(0, _edited.length - EDITED_MAX);
   }
 }
 
-// Snapshot on load so we can compare later
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', snapshotContentEditables);
-} else {
-  snapshotContentEditables();
+// A submitted or reset form is done with: its fields stop counting.
+function forgetForm(e) {
+  var form = e.target;
+  if (!form || form.nodeType !== 1) return;
+  _edited = _edited.filter(function(x) {
+    return x.form !== form && !form.contains(x);
+  });
+}
+
+addEventListener('input', noteEdit, { capture: true, passive: true });
+addEventListener('change', noteEdit, { capture: true, passive: true });
+addEventListener('submit', forgetForm, { capture: true, passive: true });
+addEventListener('reset', forgetForm, { capture: true, passive: true });
+
+function hasText(el) {
+  return /[^\s​-‍﻿]/.test(el.textContent || '');
+}
+
+function selectChanged(el) {
+  for (var i = 0; i < el.options.length; i++) {
+    if (el.options[i].selected !== el.options[i].defaultSelected) return true;
+  }
+  return false;
+}
+
+// Whether a field still holds something the page would not bring back on a
+// reload. An editor counts while it has any text in it: after a message is
+// sent it is emptied or removed, and either one lets the tab go.
+function stillUnsaved(el) {
+  if (!el.isConnected) return false;
+  if (el.isContentEditable) return hasText(el);
+  if (el.tagName === 'TEXTAREA') return el.value !== el.defaultValue;
+  if (el.tagName === 'SELECT') return selectChanged(el);
+  if (el.tagName === 'INPUT') {
+    var type = el.type;
+    if (type === 'checkbox' || type === 'radio') return el.checked !== el.defaultChecked;
+    if (type === 'file') return !!(el.files && el.files.length);
+    return el.value !== el.defaultValue;
+  }
+  return false;
+}
+
+// Compares fields with the page's own defaults, for edits this copy did not
+// see happen. Rich-text editors cannot be judged this way (there is nothing to
+// compare them with) and are left out.
+//   - A copy that arrived after the page was in use checks every kind of field,
+//     which is why the setting covers rich-text editors only in pages opened, or
+//     reloaded, after it was turned on.
+//   - In a page brought back from history only typed text matters: Chrome
+//     refills text fields and textareas. Fields a person cannot type into
+//     (disabled, read-only, not shown) are skipped, since a page fills those
+//     itself, and so are checkboxes and menus a page sets from its own state.
+function scanFields(textOnly) {
+  var fields = document.querySelectorAll(textOnly ? 'input, textarea' : 'input, textarea, select');
+  for (var i = 0; i < fields.length; i++) {
+    var el = fields[i];
+    if (el.disabled) continue;
+    var kind = fieldKind(el);
+    if (!kind) continue;
+    if (textOnly) {
+      if (kind !== 'text' || el.readOnly || !el.getClientRects().length) continue;
+    }
+    if (stillUnsaved(el)) return true;
+  }
+  return false;
 }
 
 function hasUnsavedFormData() {
-  var fields = document.querySelectorAll(
-    'input[type="text"], input[type="email"], ' +
-    'input[type="url"], input[type="tel"], input[type="password"], ' +
-    'input[type="number"], input[type="search"], ' +
-    'input[type="date"], input[type="datetime-local"], ' +
-    'input[type="month"], input[type="time"], input[type="week"], ' +
-    'input[type="color"], input:not([type]), textarea, [contenteditable="true"]'
-  );
-
-  for (var i = 0; i < fields.length; i++) {
-    var el = fields[i];
-    if (el.isContentEditable) {
-      var original = _ceSnapshots ? _ceSnapshots.get(el) : undefined;
-      if (original === undefined) {
-        // Element added after snapshot - treat as dirty if non-empty
-        if (el.textContent.trim()) return true;
-      } else if (el.textContent !== original) {
-        return true;
-      }
-    } else if (el.value !== el.defaultValue) {
-      return true;
-    }
+  for (var i = _edited.length - 1; i >= 0; i--) {
+    if (stillUnsaved(_edited[i])) return true;
   }
-  // also check for changed checkboxes/radio buttons (e.g. someone toggled a
-  // settings page and didn't save). a discarded radio/checkbox state would be
-  // just as lost as a typed input.
-  var toggles = document.querySelectorAll('input[type="checkbox"], input[type="radio"]');
-  for (var j = 0; j < toggles.length; j++) {
-    if (toggles[j].checked !== toggles[j].defaultChecked) return true;
-  }
-  return false;
+  if (!_seenFromStart) return scanFields(false);
+  return _historyLoad && scanFields(true);
 }
 
 } // end double-injection guard

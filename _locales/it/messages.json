@@ -480,7 +480,7 @@
     "message": "Informativa sulla privacy"
   },
   "privacyUpdated": {
-    "message": "Ultimo aggiornamento: aprile 2026"
+    "message": "Ultimo aggiornamento: dicembre 2026"
   },
   "privacyShortText": {
     "message": "Drowzy non raccoglie alcun dato. Nessuna analisi, nessun tracciamento, nessun server esterno. Tutto resta nel tuo browser."
@@ -510,7 +510,7 @@
     "message": "Opzioni del menu del clic destro per sospendere e per la lista bianca."
   },
   "privacyPermScripting": {
-    "message": "Iniezione di un piccolo script per rilevare i dati del modulo non salvati prima di sospendere una scheda. Solo opt-in."
+    "message": "Esecuzione di un piccolo script nelle pagine per controllare se ci sono dati non salvati prima di sospendere una scheda, e per aggiungere il prefisso al titolo se lo attivi. Con Proteggi le schede con moduli attivo, lo script si carica in ogni pagina che apri per accorgersi di quando scrivi. Risponde solo sì o no: ciò che scrivi non viene mai salvato né inviato. Solo opt-in."
   },
   "privacyPermSidePanel": {
     "message": "Visualizzazione di Drowzy nel pannello laterale di Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "E le piccole cose"
+  },
+  "changelog180Title1": {
+    "message": "Tutto il timer, dopo che esci"
+  },
+  "changelog180Desc1": {
+    "message": "Ora una scheda ha tutto il tempo della sospensione automatica dopo che passi a un'altra. Prima, una scheda che avevi usato più a lungo del timer poteva andare in sospensione entro un minuto da quando l'avevi lasciata."
+  },
+  "changelog180Title2": {
+    "message": "Ciò che scrivi è più protetto"
+  },
+  "changelog180Desc2": {
+    "message": "Con Proteggi le schede con moduli attivo, ora conta anche il testo nelle caselle dei commenti e negli editor, nelle pagine che apri da adesso. La scheda resta attiva finché non invii o cancelli ciò che hai scritto. Ciò che scrivi non viene mai salvato."
+  },
+  "changelog180Desc3": {
+    "message": "Entrambe le metà di una visualizzazione divisa restano attive finché sono sullo schermo. Dopo Riattiva tutte o Consenti la sospensione, le schede ora hanno sempre tutto il timer. E Drowzy non sospende più la scheda che stavi usando subito prima di installarlo."
+  },
+  "protectFormsHint": {
+    "message": "Tiene la scheda attiva finché contiene qualcosa che hai scritto e non hai inviato o cancellato. Nelle schede già aperte quando l'hai attivato, le caselle dei commenti e gli editor sono coperti dopo aver ricaricato la scheda."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Questa scheda contiene testo non salvato. Fai clic di nuovo per sospenderla comunque. Ciò che hai scritto potrebbe andare perso."
   }
 }

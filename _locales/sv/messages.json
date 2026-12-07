@@ -480,7 +480,7 @@
     "message": "Integritetspolicy"
   },
   "privacyUpdated": {
-    "message": "Senast uppdaterad: april 2026"
+    "message": "Senast uppdaterad: december 2026"
   },
   "privacyShortText": {
     "message": "Drowzy samlar inte in någon data. Ingen analys, ingen spårning, inga externa servrar. Allt stannar i din webbläsare."
@@ -510,7 +510,7 @@
     "message": "Högerklicksmeny-alternativ för suspendering och vitlista."
   },
   "privacyPermScripting": {
-    "message": "Injicera ett litet skript för att upptäcka osparade formulärdata innan en flik suspenderas. Endast tillval."
+    "message": "Köra ett litet skript på sidor för att se om det finns osparad inmatning innan en flik suspenderas, och för att lägga till titelprefixet om du slår på det. När Skydda flikar med formulär är på läses skriptet in på varje sida du öppnar så att det märker när du skriver. Det svarar bara ja eller nej: det du skriver sparas eller skickas aldrig. Endast tillval."
   },
   "privacyPermSidePanel": {
     "message": "Visa Drowzy i Chromes sidopanel."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Och det lilla"
+  },
+  "changelog180Title1": {
+    "message": "Hela timern efter att du lämnat"
+  },
+  "changelog180Desc1": {
+    "message": "En flik får nu hela tiden till automatisk suspendering efter att du bytt bort från den. Tidigare kunde en flik som du använt längre än timern somna inom en minut efter att du lämnat den."
+  },
+  "changelog180Title2": {
+    "message": "Det du skriver skyddas bättre"
+  },
+  "changelog180Desc2": {
+    "message": "Med Skydda flikar med formulär påslaget räknas nu även text i kommentarsfält och redigerare, på sidor du öppnar från och med nu. Fliken hålls vaken tills du skickar, lämnar in eller rensar det du skrivit. Det du skriver sparas aldrig."
+  },
+  "changelog180Desc3": {
+    "message": "Båda halvorna av en delad vy hålls vakna så länge de syns på skärmen. Efter Väck alla eller Tillåt vila får flikar nu alltid hela timern. Och Drowzy söver inte längre fliken du använde precis innan du installerade det."
+  },
+  "protectFormsHint": {
+    "message": "Håller fliken vaken så länge den har något du har skrivit och inte skickat, lämnat in eller rensat. I flikar som redan var öppna när du slog på det här skyddas kommentarsfält och redigerare när fliken har lästs in igen."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Fliken har osparad inmatning. Klicka igen för att ändå sätta den i vila. Det du skrivit kan gå förlorat."
   }
 }

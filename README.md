@@ -52,7 +52,7 @@ On top of that, Drowzy is fully open source, collects zero data, and runs entire
 
 ### Core
 - **Auto-suspend** inactive tabs after a timer you pick (1 min - 4 hours, any custom number of minutes up to a week, or manual only)
-- **Smart protection** - pinned, audio-playing, and whitelisted tabs are skipped by default; the pinned and audio protections are toggles you can turn off if you want those tabs to sleep too. Optional form-data protection also skips tabs with unsaved input (off by default, requires granting page access)
+- **Smart protection** - pinned, audio-playing, and whitelisted tabs are skipped by default; the pinned and audio protections are toggles you can turn off if you want those tabs to sleep too. Optional form protection also keeps a tab awake while it has something you typed and have not sent, submitted or cleared (off by default, requires granting page access). In tabs that were already open when you turn it on, comment boxes and editors are covered once the tab reloads. Not covered: boxes inside embedded frames, and pages Chrome does not let extensions into, such as the Chrome Web Store. Text Chrome brings back after a restart counts as typed; text in rich-text editors Chrome does not bring back at all, so it is gone before Drowzy starts
 - **Keep this tab awake** - hold a single tab awake without whitelisting the whole site. Nothing in Drowzy will sleep it until you press "Allow sleep" or close the tab, and the hold also tells Chrome's own Memory Saver to leave it alone; the hold clears when you restart your browser
 - **Tells you why** - when a tab can't sleep, Drowzy says which protection is stopping it and links straight to the setting that would change it, instead of quietly hiding the button. Tabs that are due but held back by unsaved input or a slow load say so in the list, and a line above the list says when auto-suspend is off
 - **Whitelist** sites with pattern matching and wildcards (e.g., `github.com/ml3dev/*`)
@@ -91,7 +91,7 @@ Tab inactive for 15 min ──> Drowzy calls chrome.tabs.discard()
                               User clicks tab ──> Chrome reloads it
 ```
 
-Drowzy runs a lightweight alarm every 60 seconds. It checks each tab's last-active timestamp and suspends any that exceed your chosen threshold. The active tab, whitelisted sites and tabs you keep awake are always skipped; pinned tabs, audio tabs and tabs with unsaved form input are skipped while those protections are on. That's it - no background pages and no content scripts running on every page; between checks Drowzy does nothing.
+Drowzy runs a lightweight alarm every 60 seconds. It checks how long each tab has gone unused since you last switched away from it, and suspends any past your chosen time. The tab you are looking at (both halves of a split view), whitelisted sites and tabs you keep awake are always skipped; pinned tabs, audio tabs and tabs with unsaved input are skipped while those protections are on. That's it - no background pages. Pages only get a script from Drowzy when form protection or tab marking is on: a small one, added just before a tab sleeps. With form protection on, it loads in every page as it opens instead, so it can notice when you type; it only ever tells Drowzy yes or no, and what you type is never stored or sent. Between checks Drowzy does nothing.
 
 ## Permissions
 
@@ -103,7 +103,7 @@ Drowzy requests only what it needs. Nothing is sent to external servers.
 | `storage` | Save settings, stats, and sessions locally |
 | `alarms` | Periodic check for inactive tabs (every 60s) |
 | `contextMenus` | Right-click menu: suspend, whitelist |
-| `scripting` | Detect unsaved form data before suspending a tab |
+| `scripting` | Check for unsaved input before suspending a tab (form protection) and add the optional title prefix |
 | `sidePanel` | Display Drowzy in Chrome's side panel |
 | `favicon` | Read Chrome's own local favicon cache so site icons show correctly. No network request is made, and Chrome shows no permission warning for it |
 | `optional_host_permissions` | Requested only if you enable form protection or tab marking |
@@ -124,6 +124,14 @@ cd drowzy
 3. Click **Load unpacked** and select the `drowzy` folder
 4. The extension icon appears in your toolbar - you're running from source
 
+Run the regression tests with Node 18 or newer (no install step):
+
+```bash
+node --test tests/*.test.js
+```
+
+The real-browser tests in [tests/browser](tests/browser/README.md) drive an actual Chrome on a throwaway profile and take longer; run them before a release.
+
 ### Project structure
 
 ```
@@ -131,7 +139,7 @@ drowzy/
   background.js       Service worker (suspension logic, storage, alarms)
   popup.html/js/css    Popup UI (tab list, sessions, settings)
   sidepanel.html       Side panel (same UI, different layout)
-  formcheck.js         Content script (form detection, suspend warnings)
+  formcheck.js         Content script (unsaved-input check, suspend warnings, title prefix)
   icons.js             SVG icon library
   onboarding.html/js   First-run welcome page
   changelog.html/js    What's new page
@@ -140,6 +148,8 @@ drowzy/
   icons/               Extension icons (16-512px)
   scripts/             package.sh builds the release zip (pack.ps1 does the same on Windows)
   docs/                GitHub Pages site (landing page, uninstall feedback)
+  tests/               Regression tests: the real background.js in a simulated browser;
+                       tests/browser drives a real Chrome on a throwaway profile
   .github/             CI: release workflow runs on every version tag
 ```
 

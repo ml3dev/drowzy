@@ -480,7 +480,7 @@
     "message": "Adatvédelmi irányelvek"
   },
   "privacyUpdated": {
-    "message": "Utolsó frissítés: 2026. április"
+    "message": "Utolsó frissítés: 2026. december"
   },
   "privacyShortText": {
     "message": "A Drowzy semmilyen adatot nem gyűjt. Nincs analitika, nincs nyomkövetés, nincsenek külső szerverek. Minden a böngésződben marad."
@@ -510,7 +510,7 @@
     "message": "Jobb kattintás menüopciók a felfüggesztéshez és a fehér listához."
   },
   "privacyPermScripting": {
-    "message": "Egy kis szkript befecskendezése a nem mentett űrlapadatok észlelésére egy fül felfüggesztése előtt. Csak opcionális."
+    "message": "Egy kis szkript futtatása az oldalakon, hogy egy lap felfüggesztése előtt ellenőrizze a nem mentett bevitelt, és bekapcsolás esetén a címhez adja az előtagot. Ha az Űrlapokat tartalmazó lapok védelme be van kapcsolva, a szkript minden megnyitott oldalon betöltődik, hogy észrevegye a gépelést. Csak igennel vagy nemmel válaszol: a begépelt szöveget soha nem tárolja és nem küldi el. Csak opcionális."
   },
   "privacyPermSidePanel": {
     "message": "A Drowzy megjelenítése a Chrome oldalsó paneljében."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "És az apróságok"
+  },
+  "changelog180Title1": {
+    "message": "Teljes időzítő a lap elhagyása után"
+  },
+  "changelog180Desc1": {
+    "message": "A lap mostantól a teljes automatikus felfüggesztési időt megkapja, miután átvált egy másikra. Korábban egy lap, amelyet az időzítőnél tovább használt, az elhagyása után egy percen belül elalhatott."
+  },
+  "changelog180Title2": {
+    "message": "Jobban védi, amit begépel"
+  },
+  "changelog180Desc2": {
+    "message": "Ha az Űrlapokat tartalmazó lapok védelme be van kapcsolva, mostantól a hozzászólásmezők és szerkesztők szövege is számít az ezután megnyitott oldalakon. A lap ébren marad, amíg el nem küldi, be nem nyújtja vagy ki nem törli a beírtakat. Amit begépel, azt soha nem tároljuk."
+  },
+  "changelog180Desc3": {
+    "message": "Az osztott nézet mindkét fele ébren marad, amíg a képernyőn van. Az Összes felébresztése vagy az Alvás engedélyezése után a lapok mostantól mindig a teljes időzítőt kapják. A Drowzy pedig már nem altatja el azt a lapot, amelyet közvetlenül a telepítés előtt használt."
+  },
+  "protectFormsHint": {
+    "message": "Ébren tartja a lapot, amíg van rajta olyan begépelt szöveg, amelyet nem küldött el, nem nyújtott be és nem törölt. A bekapcsoláskor már megnyitott lapokon a hozzászólásmezők és szerkesztők a lap újratöltése után kerülnek védelem alá."
+  },
+  "confirmSleepUnsaved": {
+    "message": "A lapon mentetlen beírás van. Kattintson újra, hogy mégis elaltassa. A beírt szöveg elveszhet."
   }
 }

@@ -480,7 +480,7 @@
     "message": "Gizlilik Politikası"
   },
   "privacyUpdated": {
-    "message": "Son güncelleme: Nisan 2026"
+    "message": "Son güncelleme: Aralık 2026"
   },
   "privacyShortText": {
     "message": "Drowzy hiçbir veri toplamaz. Analitik yok, izleme yok, harici sunucu yok. Her şey tarayıcınızda kalır."
@@ -510,7 +510,7 @@
     "message": "Askıya alma ve beyaz liste için sağ tık menüsü seçenekleri."
   },
   "privacyPermScripting": {
-    "message": "Bir sekmeyi askıya almadan önce kaydedilmemiş form verilerini algılamak için küçük bir komut dosyası enjekte etmek. Yalnızca isteğe bağlı."
+    "message": "Bir sekmeyi askıya almadan önce kaydedilmemiş giriş olup olmadığını denetlemek ve açarsanız başlığa öneki eklemek için sayfalarda küçük bir komut dosyası çalıştırmak. Formlu sekmeleri koru açıkken komut dosyası, yazdığınızı fark edebilmek için açtığınız her sayfada yüklenir. Yalnızca evet ya da hayır yanıtı verir: yazdıklarınız asla saklanmaz veya gönderilmez. Yalnızca isteğe bağlı."
   },
   "privacyPermSidePanel": {
     "message": "Drowzy'yi Chrome'un yan panelinde gösterme."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Ve küçük şeyler"
+  },
+  "changelog180Title1": {
+    "message": "Ayrıldıktan sonra tam süre"
+  },
+  "changelog180Desc1": {
+    "message": "Bir sekme artık siz başka bir sekmeye geçtikten sonra otomatik askıya alma süresinin tamamını alıyor. Önceden, zamanlayıcıdan daha uzun süre kullandığınız bir sekme, ondan ayrıldıktan sonraki bir dakika içinde uyuyabiliyordu."
+  },
+  "changelog180Title2": {
+    "message": "Yazdıklarınız daha iyi korunuyor"
+  },
+  "changelog180Desc2": {
+    "message": "Formlu sekmeleri koru açıkken, bundan sonra açtığınız sayfalarda yorum kutularındaki ve düzenleyicilerdeki metin de sayılıyor. Sekme, yazdığınızı gönderene, iletene ya da silene kadar uyanık kalır. Yazdıklarınız asla saklanmaz."
+  },
+  "changelog180Desc3": {
+    "message": "Bölünmüş görünümün iki yarısı da ekranda oldukları sürece uyanık kalır. Tümünü Uyandır veya Uyumasına izin ver sonrasında sekmeler artık her zaman tam süreyi alır. Ve Drowzy, yüklemeden hemen önce kullandığınız sekmeyi artık uyutmuyor."
+  },
+  "protectFormsHint": {
+    "message": "Sizin yazdığınız ve gönderilmemiş, iletilmemiş veya silinmemiş bir şey olduğu sürece sekmeyi uyanık tutar. Bu ayarı açtığınızda zaten açık olan sekmelerde yorum kutuları ve düzenleyiciler, sekme yeniden yüklendikten sonra korunur."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Bu sekmede kaydedilmemiş girdi var. Yine de askıya almak için tekrar tıklayın. Yazdıklarınız kaybolabilir."
   }
 }

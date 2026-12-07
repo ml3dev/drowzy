@@ -480,7 +480,7 @@
     "message": "Privatlivspolitik"
   },
   "privacyUpdated": {
-    "message": "Sidst opdateret: april 2026"
+    "message": "Sidst opdateret: december 2026"
   },
   "privacyShortText": {
     "message": "Drowzy indsamler ingen data. Ingen analyse, ingen sporing, ingen eksterne servere. Alt forbliver i din browser."
@@ -510,7 +510,7 @@
     "message": "Højrekliksmenu-indstillinger til suspendering og hvidliste."
   },
   "privacyPermScripting": {
-    "message": "Indsprøjtning af et lille script for at registrere ugemte formulardata, før en fane suspenderes. Kun tilvalg."
+    "message": "Kørsel af et lille script på sider for at tjekke for ugemte indtastninger, før en fane suspenderes, og for at tilføje titelpræfikset, hvis du slår det til. Med Beskyt faneblade med formularer slået til indlæses scriptet på hver side, du åbner, så det opdager, når du skriver. Det svarer kun ja eller nej: det, du skriver, bliver aldrig gemt eller sendt. Kun tilvalg."
   },
   "privacyPermSidePanel": {
     "message": "Visning af Drowzy i Chromes sidepanel."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Og de små ting"
+  },
+  "changelog180Title1": {
+    "message": "Hele timeren, når du går"
+  },
+  "changelog180Desc1": {
+    "message": "En fane får nu hele tiden til automatisk suspendering, efter du skifter væk fra den. Før kunne en fane, du havde brugt længere end timeren, gå i dvale inden for et minut, efter du forlod den."
+  },
+  "changelog180Title2": {
+    "message": "Bedre beskyttelse af det, du skriver"
+  },
+  "changelog180Desc2": {
+    "message": "Med Beskyt faneblade med formularer slået til tæller tekst i kommentarfelter og editorer nu også med, på sider du åbner fra nu af. Fanen holdes vågen, indtil du sender, indsender eller rydder det, du har skrevet. Det, du skriver, gemmes aldrig."
+  },
+  "changelog180Desc3": {
+    "message": "Begge halvdele af en opdelt visning holdes vågne, mens de er på skærmen. Efter Væk alle eller Tillad dvale får faner nu altid hele timeren. Og Drowzy lægger ikke længere fanen, du brugte lige før installationen, i dvale."
+  },
+  "protectFormsHint": {
+    "message": "Holder fanen vågen, så længe den har noget, du har skrevet og ikke har sendt, indsendt eller ryddet. I faner, der allerede var åbne, da du slog dette til, er kommentarfelter og editorer dækket, når fanen er genindlæst."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Fanen har ugemt indtastning. Klik igen for at sætte den i dvale alligevel. Det, du har skrevet, kan gå tabt."
   }
 }

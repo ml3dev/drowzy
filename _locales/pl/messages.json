@@ -480,7 +480,7 @@
     "message": "Polityka prywatności"
   },
   "privacyUpdated": {
-    "message": "Ostatnia aktualizacja: kwiecień 2026"
+    "message": "Ostatnia aktualizacja: grudzień 2026"
   },
   "privacyShortText": {
     "message": "Drowzy nie zbiera żadnych danych. Bez analityki, bez śledzenia, bez zewnętrznych serwerów. Wszystko pozostaje w Twojej przeglądarce."
@@ -510,7 +510,7 @@
     "message": "Opcje menu prawego kliknięcia do zawieszania i białej listy."
   },
   "privacyPermScripting": {
-    "message": "Wstrzykiwanie małego skryptu w celu wykrycia niezapisanych danych formularza przed zawieszeniem karty. Tylko opt-in."
+    "message": "Uruchamianie małego skryptu na stronach, aby przed uśpieniem karty sprawdzić niezapisane dane i dodać przedrostek do tytułu, jeśli go włączysz. Gdy włączone jest Chroń karty z formularzami, skrypt wczytuje się na każdej otwieranej stronie, aby zauważyć, kiedy piszesz. Odpowiada tylko tak lub nie: to, co piszesz, nigdy nie jest zapisywane ani wysyłane. Tylko opt-in."
   },
   "privacyPermSidePanel": {
     "message": "Wyświetlanie Drowzy w panelu bocznym Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "I te drobne rzeczy"
+  },
+  "changelog180Title1": {
+    "message": "Cały licznik, dopiero gdy odejdziesz"
+  },
+  "changelog180Desc1": {
+    "message": "Karta dostaje teraz cały czas do automatycznego usypiania od chwili, gdy przełączysz się na inną. Wcześniej karta używana dłużej, niż wynosi licznik, mogła zasnąć w ciągu minuty od jej opuszczenia."
+  },
+  "changelog180Title2": {
+    "message": "Lepsza ochrona tego, co piszesz"
+  },
+  "changelog180Desc2": {
+    "message": "Gdy włączone jest Chroń karty z formularzami, liczy się teraz także tekst w polach komentarzy i edytorach na stronach otwieranych od teraz. Karta nie zasypia, dopóki nie wyślesz, nie prześlesz lub nie usuniesz tego, co napisano. To, co piszesz, nigdy nie jest zapisywane."
+  },
+  "changelog180Desc3": {
+    "message": "Obie połowy widoku podzielonego nie zasypiają, dopóki są na ekranie. Po Obudź wszystkie lub Pozwól zasnąć karty zawsze dostają teraz cały licznik. A Drowzy nie usypia już karty, której używano tuż przed jego instalacją."
+  },
+  "protectFormsHint": {
+    "message": "Utrzymuje kartę w gotowości, dopóki jest w niej coś, co wpisano i czego nie wysłano, nie przesłano ani nie usunięto. W kartach otwartych przed włączeniem tej opcji pola komentarzy i edytory są chronione po ponownym wczytaniu karty."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Ta karta ma niezapisane dane. Kliknij ponownie, aby mimo to ją uśpić. To, co wpisano, może zostać utracone."
   }
 }

@@ -480,7 +480,7 @@
     "message": "Dasar Privasi"
   },
   "privacyUpdated": {
-    "message": "Kemas kini terakhir: April 2026"
+    "message": "Kemas kini terakhir: Disember 2026"
   },
   "privacyShortText": {
     "message": "Drowzy tidak mengumpul sebarang data. Tiada analitik, tiada penjejakan, tiada pelayan luaran. Semuanya kekal dalam pelayar anda."
@@ -510,7 +510,7 @@
     "message": "Pilihan menu klik kanan untuk menggantung dan senarai putih."
   },
   "privacyPermScripting": {
-    "message": "Menyuntik skrip kecil untuk mengesan data borang yang tidak disimpan sebelum menggantung tab. Hanya opt-in."
+    "message": "Menjalankan skrip kecil dalam halaman untuk menyemak input yang belum disimpan sebelum tab digantung, dan untuk menambah awalan tajuk jika anda menghidupkannya. Apabila Lindungi tab dengan borang dihidupkan, skrip dimuatkan dalam setiap halaman yang anda buka supaya ia tahu bila anda menaip. Ia hanya menjawab ya atau tidak: apa yang anda taip tidak pernah disimpan atau dihantar. Hanya opt-in."
   },
   "privacyPermSidePanel": {
     "message": "Memaparkan Drowzy dalam panel sisi Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Dan perkara kecil"
+  },
+  "changelog180Title1": {
+    "message": "Pemasa penuh selepas anda pergi"
+  },
+  "changelog180Desc1": {
+    "message": "Tab kini mendapat seluruh masa gantung automatik selepas anda beralih daripadanya. Sebelum ini, tab yang anda gunakan lebih lama daripada pemasa boleh tertidur dalam masa seminit selepas ditinggalkan."
+  },
+  "changelog180Title2": {
+    "message": "Apa yang anda taip lebih terlindung"
+  },
+  "changelog180Desc2": {
+    "message": "Dengan Lindungi tab dengan borang dihidupkan, teks dalam kotak komen dan editor kini turut dikira, dalam halaman yang anda buka mulai sekarang. Tab kekal berjaga sehingga anda menghantar, menyerahkan atau memadam apa yang ditaip. Apa yang anda taip tidak pernah disimpan."
+  },
+  "changelog180Desc3": {
+    "message": "Kedua-dua bahagian paparan pisah kekal berjaga selagi ada pada skrin. Selepas Bangunkan Semua atau Benarkan tidur, tab kini sentiasa mendapat pemasa penuh. Dan Drowzy tidak lagi menidurkan tab yang anda gunakan sejurus sebelum memasangnya."
+  },
+  "protectFormsHint": {
+    "message": "Mengekalkan tab berjaga selagi ada sesuatu yang anda taip dan belum dihantar, diserahkan atau dipadam. Dalam tab yang sudah dibuka semasa anda menghidupkan ini, kotak komen dan editor dilindungi selepas tab dimuat semula."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Tab ini ada input yang belum disimpan. Klik sekali lagi untuk tetap menidurkannya. Apa yang anda taip mungkin hilang."
   }
 }

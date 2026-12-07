@@ -480,7 +480,7 @@
     "message": "Tietosuojakäytäntö"
   },
   "privacyUpdated": {
-    "message": "Viimeksi päivitetty: huhtikuu 2026"
+    "message": "Viimeksi päivitetty: joulukuu 2026"
   },
   "privacyShortText": {
     "message": "Drowzy ei kerää mitään tietoja. Ei analytiikkaa, ei seurantaa, ei ulkoisia palvelimia. Kaikki pysyy selaimessasi."
@@ -510,7 +510,7 @@
     "message": "Hiiren kakkospainikevalikon vaihtoehdot keskeyttämiseen ja sallittujen luetteloon."
   },
   "privacyPermScripting": {
-    "message": "Pienen komentosarjan injektoiminen tallentamattomien lomaketietojen havaitsemiseksi ennen välilehden keskeyttämistä. Vain valinnainen."
+    "message": "Pienen komentosarjan suorittaminen sivuilla, jotta tallentamattomat syötteet tarkistetaan ennen välilehden keskeyttämistä ja otsikkoon lisätään etuliite, jos otat sen käyttöön. Kun Suojaa lomakkeita sisältävät välilehdet on päällä, komentosarja latautuu jokaiselle avaamallesi sivulle, jotta se huomaa, kun kirjoitat. Se vastaa vain kyllä tai ei: kirjoittamaasi ei koskaan tallenneta eikä lähetetä. Vain valinnainen."
   },
   "privacyPermSidePanel": {
     "message": "Drowzyn näyttäminen Chromen sivupaneelissa."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "Ja pienet asiat"
+  },
+  "changelog180Title1": {
+    "message": "Koko ajastin vasta lähdön jälkeen"
+  },
+  "changelog180Desc1": {
+    "message": "Välilehti saa nyt koko automaattisen keskeytyksen ajan siitä, kun siirryt pois siitä. Aiemmin välilehti, jota olit käyttänyt ajastinta pidempään, saattoi nukahtaa minuutin sisällä siitä, kun jätit sen."
+  },
+  "changelog180Title2": {
+    "message": "Kirjoittamasi on paremmin suojassa"
+  },
+  "changelog180Desc2": {
+    "message": "Kun Suojaa lomakkeita sisältävät välilehdet on päällä, myös kommenttikenttien ja editorien teksti lasketaan nyt mukaan sivuilla, jotka avaat tästä eteenpäin. Välilehti pysyy hereillä, kunnes lähetät tai tyhjennät kirjoittamasi. Kirjoittamaasi ei koskaan tallenneta."
+  },
+  "changelog180Desc3": {
+    "message": "Jaetun näkymän molemmat puolet pysyvät hereillä niin kauan kuin ne ovat näytöllä. Herätä kaikki- tai Salli nukkuminen -toiminnon jälkeen välilehdet saavat nyt aina koko ajastimen. Eikä Drowzy enää nukuta välilehteä, jota käytit juuri ennen asentamista."
+  },
+  "protectFormsHint": {
+    "message": "Pitää välilehden hereillä niin kauan kuin siinä on jotain, minkä kirjoitit etkä ole lähettänyt tai tyhjentänyt. Välilehdillä, jotka olivat jo auki, kun otit tämän käyttöön, kommenttikentät ja editorit ovat suojassa, kun välilehti on ladattu uudelleen."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Välilehdellä on tallentamatonta syötettä. Napsauta uudelleen nukuttaaksesi sen silti. Kirjoittamasi voi kadota."
   }
 }

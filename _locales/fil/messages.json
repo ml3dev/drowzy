@@ -480,7 +480,7 @@
     "message": "Patakaran sa Privacy"
   },
   "privacyUpdated": {
-    "message": "Huling na-update: Abril 2026"
+    "message": "Huling na-update: Disyembre 2026"
   },
   "privacyShortText": {
     "message": "Hindi nagkokolekta ng anumang data ang Drowzy. Walang analytics, walang tracking, walang external na server. Lahat ay nananatili sa iyong browser."
@@ -510,7 +510,7 @@
     "message": "Mga opsyon sa menu ng right-click para sa pagsuspinde at whitelist."
   },
   "privacyPermScripting": {
-    "message": "Pag-inject ng maliit na script upang matukoy ang hindi nasaling form data bago suspindihin ang isang tab. Opt-in lamang."
+    "message": "Pagpapatakbo ng maliit na script sa mga page para tingnan kung may hindi pa naka-save na input bago i-suspend ang isang tab, at para idagdag ang prefix sa pamagat kung i-on mo iyon. Kapag naka-on ang Protektahan ang mga tab na may form, naglo-load ang script sa bawat page na binubuksan mo para mapansin kung kailan ka nagta-type. Oo o hindi lang ang sagot nito: hindi kailanman sine-save o ipinapadala ang tina-type mo. Opt-in lang."
   },
   "privacyPermSidePanel": {
     "message": "Pagpapakita ng Drowzy sa side panel ng Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "At ang maliliit na bagay"
+  },
+  "changelog180Title1": {
+    "message": "Buong timer, pagkaalis mo"
+  },
+  "changelog180Desc1": {
+    "message": "Ngayon, nakukuha ng tab ang buong oras ng awtomatikong pag-suspend pagkalipat mo mula rito. Dati, ang tab na ginamit mo nang mas matagal kaysa sa timer ay maaaring makatulog sa loob ng isang minuto pagkaalis mo rito."
+  },
+  "changelog180Title2": {
+    "message": "Mas protektado ang tina-type mo"
+  },
+  "changelog180Desc2": {
+    "message": "Kapag naka-on ang Protektahan ang mga tab na may form, binibilang na rin ang text sa mga comment box at editor, sa mga page na bubuksan mo mula ngayon. Mananatiling gising ang tab hanggang ipadala, isumite o burahin mo ang tinype mo. Hindi kailanman sine-save ang tina-type mo."
+  },
+  "changelog180Desc3": {
+    "message": "Nananatiling gising ang dalawang bahagi ng split view habang nasa screen ang mga ito. Pagkatapos ng Gisingin Lahat o Payagang matulog, laging nakukuha na ng mga tab ang buong timer. At hindi na pinapatulog ng Drowzy ang tab na ginagamit mo bago mo ito i-install."
+  },
+  "protectFormsHint": {
+    "message": "Pinapanatiling gising ang tab habang may tinype ka rito na hindi pa naipapadala, naisusumite o nabubura. Sa mga tab na bukas na bago mo ito i-on, saklaw ang mga comment box at editor kapag na-reload na ang tab."
+  },
+  "confirmSleepUnsaved": {
+    "message": "May hindi pa nase-save na input ang tab na ito. I-click muli para patulugin pa rin ito. Maaaring mawala ang tinype mo."
   }
 }

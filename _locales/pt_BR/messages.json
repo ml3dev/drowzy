@@ -480,7 +480,7 @@
     "message": "Política de Privacidade"
   },
   "privacyUpdated": {
-    "message": "Última atualização: abril de 2026"
+    "message": "Última atualização: dezembro de 2026"
   },
   "privacyShortText": {
     "message": "O Drowzy não coleta nenhum dado. Sem analytics, sem rastreamento, sem servidores externos. Tudo permanece no seu navegador."
@@ -510,7 +510,7 @@
     "message": "Opções do menu de clique direito para suspender e lista branca."
   },
   "privacyPermScripting": {
-    "message": "Injetar um pequeno script para detectar dados de formulário não salvos antes de suspender uma aba. Somente opt-in."
+    "message": "Executar um pequeno script nas páginas para verificar se há dados não salvos antes de suspender uma aba, e para adicionar o prefixo ao título se você ativar essa opção. Com Proteger abas com formulários ativado, o script é carregado em cada página que você abre para perceber quando você digita. Ele só responde sim ou não: o que você digita nunca é guardado nem enviado. Somente opt-in."
   },
   "privacyPermSidePanel": {
     "message": "Exibir Drowzy no painel lateral do Chrome."
@@ -1035,5 +1035,26 @@
   },
   "changelog170Title3": {
     "message": "E as coisas pequenas"
+  },
+  "changelog180Title1": {
+    "message": "O timer inteiro, depois que você sai"
+  },
+  "changelog180Desc1": {
+    "message": "Agora uma aba recebe todo o tempo da suspensão automática depois que você muda para outra. Antes, uma aba que você usou por mais tempo que o timer podia dormir menos de um minuto depois de você sair dela."
+  },
+  "changelog180Title2": {
+    "message": "O que você digita fica mais protegido"
+  },
+  "changelog180Desc2": {
+    "message": "Com Proteger abas com formulários ativado, o texto em caixas de comentário e editores agora também conta, nas páginas que você abrir a partir de agora. A aba fica acordada até você enviar ou apagar o que digitou. O que você digita nunca é guardado."
+  },
+  "changelog180Desc3": {
+    "message": "As duas metades de uma visualização dividida ficam acordadas enquanto estão na tela. Depois de Despertar todas ou Permitir dormir, as abas agora sempre recebem o timer inteiro. E o Drowzy não faz mais dormir a aba que você usava logo antes de instalá-lo."
+  },
+  "protectFormsHint": {
+    "message": "Mantém a aba acordada enquanto houver algo que você digitou e não enviou nem apagou. Nas abas que já estavam abertas quando você ativou isso, caixas de comentário e editores ficam cobertos depois que a aba é recarregada."
+  },
+  "confirmSleepUnsaved": {
+    "message": "Esta aba tem texto não salvo. Clique novamente para suspendê-la mesmo assim. O que você digitou pode ser perdido."
   }
 }
